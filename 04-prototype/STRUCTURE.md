@@ -1,10 +1,30 @@
-# 04-prototype/ 结构说明（build-2.6.0，N4 r23 / PRD v2.2.0 · G40 六条意见重构版）
+# 04-prototype/ 结构说明（build-2.7.0，N4 r24 / PRD v2.2.0 · G41 十条意见修订版）
 
-> **N4 r22（2026-11-27）需求彻底重构（G37 五点意见）**：全新编号段 F-201–F-232（32 功能点）+ 业务规则 R-01–R-17（17 条）。历史设计废止项：TOP5 接口调用口径、库资源门户下钻、通用版模板、平台快照兜底。当前有效结构见下节「N4 r23 产物」；r22 产物表及以下全部章节均为**历史层**（仅作演进留痕，不再作为本版架构依据）。
+> **N4 r22（2026-11-27）需求彻底重构（G37 五点意见）**：全新编号段 F-201–F-232（32 功能点）+ 业务规则 R-01–R-17（17 条）。历史设计废止项：TOP5 接口调用口径、库资源门户下钻、通用版模板、平台快照兜底。当前有效结构见下节「N4 r24 产物」；r22 / r23 产物表及以下全部章节均为**历史层**（仅作演进留痕，不再作为本版架构依据）。
 
 > **N4 r23（2026-11-30）界面重构（G40 用户裁决 B · 6 条意见）**：① 首页去红框模块/内容描述并整页重构（结论条 + 4 hero/6 mini KPI + 治理主区 + 服务区 + 六库身份卡五区网格）；② 总览三连击弹窗只留「数据总览 / 数据管理」，导入与模板入口移至管理页三连击弹窗；③ 管理页去掉「数据管理」标签与模块小标题、Tab 胶囊居中于 subnav；④⑤ 治理成果/场景服务两页以「堆叠条 + 图例行 + 统计格 + 六库紧凑表」消除分布留白与矩阵拥挤；⑥ 以政务汇报视角把治理成效升格为总览视觉主角（成果谱系 / 三项达标 + 本期治理亮点 / 六库贡献排名）。数据层 MOCK_* / runAgg / MAP_* / pagerHTML 零改动。
 
-## N4 r23 产物（build-2.6.0，本节为当前真源）
+> **N4 r24（2026-11-30）G41 用户裁决 B · 10 条意见修订（build-2.7.0）**：① KPI 由 4 hero 升 5 hero——「接入数据量」与「治理后数据量」并列展示（MOCK_ACH 22 条补 `gvol` 字段，runAgg 聚合 `H.gvol` / `byLib.gvol`，合计 87,815,000；MAP_ACH 已有「治理数据量(条)→gvol」映射，模板 xlsx 零改动）；② 版本标识 `build-2.7.0` 由 `.buildtag{display:none}` 隐藏（DOM 保留供溯源）；③⑧ 治理成果的「沉淀文档」统计格全部替换为「治理后数据量」（总览 stat4x / qhi、管理页 mgtop / stat4x / 明细表「治理数据量」列 / 详情抽屉）；④ 解释性文字全部去除（qnote / 全部 ksub / ringnote / svchero .d）；⑤ 治理质量三项亮点改 `grid repeat(3,1fr)` 等高铺满；⑥ 服务成效左列删说明 + 健康环压缩 104→88px，stat3x 三块完整展示；⑦ 新增 `startAutoRoll()` 全局列表自动轮播（40ms/1px、到底停留 1.6s 回顶、hover 暂停、仅 `.apiscroll/.tblscroll/.apiwrap`，分页区不轮播 R-17 不变；表头 sticky 常驻、apiwrap 标题置于滚动区外）；⑨ 说明文字改 `h4 > .ht > .hint` 同行置于标题后（总览/管理页接口明细、服务类型分布「场景类型」）；⑩ 顶栏品牌块绝对居中。
+
+## N4 r24 产物（build-2.7.0，本节为当前真源）
+
+| 文件 | r24 角色 |
+| --- | --- |
+| `index.html` | 活原型 **build-2.7.0**：见上 r24 十条意见；数据层 MOCK_ACC / MOCK_SVC / MAP_* / 模板 xlsx 零改动，仅 MOCK_ACH 补 `gvol` 字段与 runAgg 聚合扩展；CSS 新增 `.pv h4 .ht` / `.tblwrap h4 .ht` / `.topbar .brand` 居中 / `th` sticky / `.tblwrap.apiwrap .apiscroll`；JS 新增 `startAutoRoll()` / `stopAutoRoll()`，init 挂载；`verify-rules.js` 同步修订 |
+| `verify-rules.js` | **r24 全量修订**：R-01–R-23 锚点按新 DOM/源码更新（R-07/09/12/17/18 改 5 hero / 2.7.0 隐藏 / gvol 自洽 / startAutoRoll），新增 **R-24–R-33** 十条意见验收断言；四渲染面 + 源码断言 + 模板结构断言；**当前 33/33 ALL PASS**（模板 TEMPLATE-OK：22/19/21 字段，含「治理数据量(条)」） |
+| `_r24_patch.py` | r24 幂等补丁脚本（34 步精确替换 + 13 项自校验）；配套截图 `_r24_shot_*.png` / `_r24_c_*.png` 与四渲染面 dump `_r24_ov.html` / `_r24_mg0~2.html` |
+| `templates/导入模板-结果数据版.xlsx` | **零改动**：v2.1 治理成果 19 字段中已含「治理数据量(条)」，`MAP_ACH` 映射天然对齐 `gvol`（C-09 / R-15 不变） |
+
+## N4 r24 验证记录（2026-11-30，build-2.7.0）
+
+- `node --check`：index.html 内嵌脚本语法通过；`node verify-rules.js` → **R-01–R-33 全部 33/33 PASS**（模板断言 TEMPLATE-OK）
+- 无头 Chrome 四渲染面 DOM 复核 22/22 PASS：5 hero + 6 mini、治理后数据量 87,815,000、无 ksub/qnote/ringnote/.d、qhi 3 项铺满、stat3x 三块完整、说明在标题后、零 NaN/undefined
+- 截图目检并修复：① apiwrap 整体轮播导致标题滚走 → 表格包内层 `.apiscroll`、标题置于滚动区外；② 轮播表头滚走 → 滚动区表格 `border-collapse:separate` + `overflow:visible` + `th{position:sticky}` 三容器表头常驻
+- 顶栏居中 / 版本隐藏 / 5 hero 数字溢出 / 治理亮点铺满 / 服务成效三格 逐项目检通过
+
+---
+
+## N4 r23 产物（build-2.6.0，历史层）
 
 | 文件 | r23 角色 |
 | --- | --- |
