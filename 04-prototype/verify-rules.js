@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify-rules.js —— N4 r26 原型口径规则校验（build-2.9.0 · PRD v2.2.0 · G43 八条意见修订版）
+ * verify-rules.js —— N4 r27 原型口径规则校验（build-2.10.0 · PRD v2.2.0 · G44 五条意见修订版）
  * 用法：node verify-rules.js [index.html 路径]
  * 流程：无头 Chrome/Edge 渲染 → 四个渲染面（总览 / 管理页 接入·成果·服务三模块，?page=manage&mt=n）
  *       → R-01–R-36 断言（渲染 DOM 管界面展示 / 源码管数据常量与机制）+ 模板 v2.1 结构断言（verify_tpl.py）
@@ -70,32 +70,32 @@ const UNITS = ['省公安厅', '省民政厅', '省市场监管局', '省发改�
 
 const RULES = [
   { id: 'R-01', name: '双口径并列不调平',
-    doc: '平台汇总（聚合态）与台账口径（应建·已录）在六库身份卡并列展示、不强行调平（PRD v2.2.0 / R-01）',
-    test: () => ov.includes('应建') && ov.includes('已录') && src.includes('应建 ${l.should} · 已录') && src.includes('不参与调平') },
+    doc: '六库身份卡呈现台账态分库实绩六指标（各含占全区比），清单态「应建 134 条」口径归档不再并列展示，双口径不做加减调平、不互相推算（PRD v2.2.0 / R-01 · r27 方案 A 重写）',
+    test: () => ov.includes('接入数据量') && ov.includes('治理后数据量') && ov.includes('场景服务项') && ov.includes('接口调用次数') && ov.includes('占全区') && src.includes('AGG.acc.byLib') && src.includes('不参与调平') },
   { id: 'R-02', name: '未知≠0，不得推算',
     doc: '未填报项显示“—”或“待补充”，不得用其他数量推算（PRD v2.2.0 / R-02）',
     test: () => mg1.includes('—') && ![ov, mg0, mg1, mg2].some(d => d.includes('undefined') || d.includes('NaN')) },
   { id: 'R-03', name: '数值精确到个位',
     doc: '汇总数值精确到个位（千分位），不折算万/亿（PRD v2.2.0 / R-03）',
-    test: () => ov.includes('90,321,909') && ov.includes('6,524,026') },
+    test: () => ov.includes('98,927,536') && ov.includes('6,766,960') },
   { id: 'R-04', name: '接口调用明细（废止子集口径 · r26 更名）',
     doc: '接口明细全量展示，全站不出现「TOP5」口径字样（PRD v2.2.0 / R-04，G37 用户指令④）',
     test: () => ov.includes('<span class="ht">接口调用明细<span class="hint">') && ov.includes('全量 10 条') && !ov.includes('TOP5') && !mg2.includes('TOP5') && (src.match(/TOP5/g) || []).length === 1 },
   { id: 'R-05', name: '成果/服务聚合全量',
     doc: '治理成果与场景服务均由明细聚合并全量展示（PRD v2.2.0 / R-05）',
-    test: () => ov.includes('<span class="kt">治理成果</span>') && ov.includes('<span class="kt">场景服务</span>') && mg1.includes('全量 21 条') && mg2.includes('全量 15 条') && mg0.includes('全量 16 条') && src.includes('runAgg()') },
+    test: () => ov.includes('<span class="kt">治理成果</span>') && ov.includes('<span class="kt">场景服务</span>') && mg1.includes('全量 25 条') && mg2.includes('全量 19 条') && mg0.includes('全量 22 条') && src.includes('runAgg()') },
   { id: 'R-06', name: '规划场景不展示',
     doc: '规划中场景不展示，仅展示已登记场景服务（PRD v2.2.0 / R-06）',
     test: () => !ov.includes('规划中场景') && !mg2.includes('规划中场景') && mg2.includes('未发布') },
   { id: 'R-07', name: '登记与执行分开呈现',
     doc: '治理登记类与成果执行类分区独立呈现（r24 重组为 5 hero + 6 mini，不混算）（PRD v2.2.0 / R-07）',
-    test: () => ['接入数据量', '治理后数据量', '治理成果', '修复数据问题', '政务服务调用', '场景服务'].every(k => ov.includes('<span class="kt">' + k + '</span>')) && kHero(ov) === 5 && kMini(ov) === 6 },
+    test: () => ['接入数据量', '治理后数据量', '治理成果', '修复数据问题', '政务服务调用', '场景服务'].every(k => ov.includes('<span class="kt">' + k + '</span>')) && kHero(ov) === 11 && kMini(ov) === 0 },
   { id: 'R-08', name: '供数单位去重计数',
     doc: '供数单位按责任主体去重计数，且与明细单位一一对应（PRD v2.2.0 / R-08）',
-    test: () => ov.includes('<span class="kt">供数单位</span><b data-to="10"') && mg0.includes('供数单位汇总') && src.includes('units:new Set()') && UNITS.every(u => mg0.includes(u)) },
+    test: () => ov.includes('<span class="kt">供数单位</span>') && ov.includes('data-to="10"') && mg0.includes('供数单位汇总') && src.includes('units:new Set()') && UNITS.every(u => mg0.includes(u)) },
   { id: 'R-09', name: '版本标识隐藏 + 拉伸铺满',
-    doc: '页面携带唯一版本号 build-2.9.0（界面隐藏，G41 意见2）且 1920×1080 宽高双向拉伸铺满视口（PRD v2.2.0 / R-09）',
-    test: () => src.includes('id="buildTag">build-2.9.0') && (src.match(/build-2\.9\.0/g) || []).length >= 6 && /\.buildtag\{[^}]*display:none/.test(src) && ov.includes('id="buildTag">build-2.9.0') && src.includes('scale(${sx},${sy})') },
+    doc: '页面携带唯一版本号 build-2.10.0（界面隐藏，G41 意见2）且 1920×1080 宽高双向拉伸铺满视口（PRD v2.2.0 / R-09）',
+    test: () => src.includes('id="buildTag">build-2.10.0') && (src.match(/build-2\.10\.0/g) || []).length >= 6 && /\.buildtag\{[^}]*display:none/.test(src) && ov.includes('id="buildTag">build-2.10.0') && src.includes('scale(${sx},${sy})') },
   { id: 'R-10', name: '导入入口默认隐藏（三连击唤起）',
     doc: '导入入口不在界面常驻展示，默认隐藏，由三连击唤起（PRD v2.2.0 / R-10）',
     test: () => ov.includes('id="impPanel"') && !ov.includes('impPanel" style="display:flex') && !ov.includes('id="topMenu" style="display:flex') && src.includes('#impPanel{position:fixed') },
@@ -103,8 +103,8 @@ const RULES = [
     doc: '导入按字段字典校验必填、枚举、数值；记录编号已登记则更新、未登记则新增（PRD v2.2.0 / R-11）',
     test: () => src.includes('应为数字') && src.includes('应为 ') && src.includes('文件内重复') && src.includes('findIndex(x=>x.id===r.id)') && src.includes('按填报值<b>更新</b>') },
   { id: 'R-12', name: '模拟数据自洽（汇总=分项之和，含治理后数据量）',
-    doc: '任何汇总数等于明细聚合；r24 治理后数据量由 MOCK_ACH 22 条的 gvol 字段聚合（合计 87,815,000），作废记录不参与统计（PRD v2.2.0 / R-12 · C-09）',
-    test: () => ov.includes('<span class="kt">治理后数据量</span>') && mg1.includes('87,815,000') && ov.includes('data-to="87815000"') && ov.includes('data-to="16"') && ov.includes('data-to="21"') && ov.includes('data-to="15"') && mg0.includes('作废记录留痕不参与统计') && src.includes("r.st!=='作废'") && src.includes('H.gvol+=Number(r.gvol)||0') && (src.match(/,gvol:\d+,time:'/g) || []).length === 22 },
+    doc: '任何汇总数等于明细聚合；r24 治理后数据量由 MOCK_ACH gvol 字段聚合（r27 扩充后 26 条，合计 91,925,000），作废记录不参与统计（PRD v2.2.0 / R-12 · C-09）',
+    test: () => ov.includes('<span class="kt">治理后数据量</span>') && mg1.includes('91,925,000') && ov.includes('data-to="91925000"') && ov.includes('data-to="22"') && ov.includes('data-to="25"') && ov.includes('data-to="19"') && mg0.includes('作废记录留痕不参与统计') && src.includes("r.st!=='作废'") && src.includes('H.gvol+=Number(r.gvol)||0') && (src.match(/,gvol:\d+,time:'/g) || []).length === 26 },
   { id: 'R-13', name: '双口径数据轨（源码级）',
     doc: '平台汇总一律由明细聚合生成（C-09）；r23 移除口径披露条后，机制由源码断言保证（PRD v2.2.0 / R-13）',
     test: () => src.includes('C-09') && src.includes('平台汇总一律由明细聚合生成') && src.includes('window.AGG=') && src.includes("r.st!=='作废'") && !src.includes('id="ovMeta"') },
@@ -119,12 +119,12 @@ const RULES = [
     test: () => (src.match(/label:'[^']+',\s*map:/g) || []).length === 10 && src.includes('.tagx{') && ov.includes('class="tagx"') && mg0.includes('class="chip on"') },
   { id: 'R-17', name: '全量明细展示 + 分页不轮播',
     doc: '明细不截断，分页（20/页）+ 标签筛选 + 搜索承载；分页区不轮播，轮播仅作用于滚动内容区（PRD v2.2.0 / R-17，G41 意见7）',
-    test: () => src.includes('const PAGE_SIZE=20') && mg0.includes('全量 16 条 · 第 1 / 1 页') && !src.includes('startCarousel') && src.includes('pagerHTML') && src.includes('startAutoRoll') },
+    test: () => src.includes('const PAGE_SIZE=20') && mg0.includes('全量 22 条 · 第 1 / 2 页') && !src.includes('startCarousel') && src.includes('pagerHTML') && src.includes('startAutoRoll') },
 
   /* ===== G40 用户裁决 B 的 6 条修改意见验收（R-18–R-23） ===== */
   { id: 'R-18', name: '意见① 首页去红框内容 + 整页排版重构',
     doc: '三段链路带 / 口径披露条 / 面包屑 / demo-tag 彻底移除；首页重构为结论条 + 5+6 KPI + 治理主区 + 服务区 + 六库身份卡五区网格（G40-1，r24 KPI 由 4+6 升级 5+6）',
-    test: () => !src.includes('id="ovChain"') && !src.includes('id="ovMeta"') && !src.includes('PAGE_META') && !src.includes('id="crumb"') && !ov.includes('class="demo-tag"') && !src.includes('class="demo-tag"') && src.includes('.ovwrap{') && ['class="ovwrap"', 'class="ovlead pv" id="ovLead"', 'class="ovkpi" id="ovKpis"', 'class="ovgov" id="ovGov"', 'class="ovsvc" id="ovSvc"', 'id="ovCards"'].every(k => ov.includes(k)) && kHero(ov) === 5 && kMini(ov) === 6 },
+    test: () => !src.includes('id="ovChain"') && !src.includes('id="ovMeta"') && !src.includes('PAGE_META') && !src.includes('id="crumb"') && !ov.includes('class="demo-tag"') && !src.includes('class="demo-tag"') && src.includes('.ovwrap{') && ['class="ovwrap"', 'class="ovlead pv" id="ovLead"', 'class="ovkpi" id="ovKpis"', 'class="ovgov" id="ovGov"', 'class="ovsvc" id="ovSvc"', 'id="ovCards"'].every(k => ov.includes(k)) && kHero(ov) === 11 && kMini(ov) === 0 },
   { id: 'R-19', name: '意见② 三连击弹窗分流',
     doc: '总览三连击弹窗仅「数据总览 / 数据管理」两项；导入与下载模板入口仅由管理页三连击弹窗唤起（G40-2）',
     test: () => (tmHtml.match(/<button/g) || []).length === 2 && tmHtml.includes('数据总览') && tmHtml.includes('数据管理') && !tmHtml.includes('导入') && !tmHtml.includes('模板') && !src.includes('tmImp') && !src.includes('tmTpl') && src.includes('⬆ Excel 导入') && src.includes('⬇ 下载导入模板') },
@@ -139,18 +139,18 @@ const RULES = [
     test: () => mg2.includes('服务类型分布') && mg2.includes('六库服务分析') && mg2.includes('class="stackbar"') && mg2.includes('class="libmatrix') && !mg2.includes('class="grp6"') && (mg2.match(/class="gcard /g) || []).length >= 6 && mg2.includes('<span class="ht">接口调用明细<span class="hint">') && mg2.includes('全量 10 条') },
   { id: 'R-23', name: '意见⑥ 政务汇报视角：治理成效最大化（r25 去重简化）',
     doc: '结论条一句话交代家底与成效；治理成效独占 .ovwrap 第三行（386px 主区）：成果谱系 / 三项达标（r25 删 qhi 改 qfill 均布）/ 六库贡献排名（G40-6，r25 归并重复模块）',
-    test: () => ov.includes('全省数据资源一本账') && ov.includes('治理成果谱系 · 四类成果构成') && ov.includes('14 项 · 全量成果 21 项') && ov.includes('治理质量 · 三项达标') && ov.includes('六库治理贡献排名') && ov.includes('class="qfill"') && !ov.includes('class="qhi"') && src.includes('grid-template-rows:46px 122px 310px 280px 144px') },
+    test: () => ov.includes('全省数据资源一本账') && ov.includes('治理成果谱系 · 四类成果构成') && ov.includes('18 项 · 全量成果 25 项') && ov.includes('治理质量 · 三项达标') && ov.includes('六库治理贡献排名') && ov.includes('class="qfill"') && !ov.includes('class="qhi"') && src.includes('grid-template-rows:46px 122px 310px 280px 144px') },
 
   /* ===== G41 用户裁决 B 的 10 条修改意见验收（R-24–R-33） ===== */
   { id: 'R-24', name: '意见1 接入数据量与治理后数据量并列展示',
     doc: 'KPI 由 4 hero 升级 5 hero：新增「治理后数据量」（MOCK_ACH 补 gvol 字段、runAgg 聚合 H.gvol / byLib.gvol），与「接入数据量」并列；CSS 网格改 5+6（G41-1）',
-    test: () => kHero(ov) === 5 && kMini(ov) === 6 && ov.includes('<span class="kt">接入数据量</span>') && ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="87815000"') && src.includes('.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(6,1fr)') && src.includes('const H={n:ach.length,gfields:0,gvol:0') && src.includes('b.gvol+=Number(r.gvol)||0') },
+    test: () => kHero(ov) === 11 && kMini(ov) === 0 && ov.includes('<span class="kt">接入数据量</span>') && ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="91925000"') && src.includes('.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(6,1fr)') && src.includes('const H={n:ach.length,gfields:0,gvol:0') && src.includes('b.gvol+=Number(r.gvol)||0') },
   { id: 'R-25', name: '意见2 版本信息隐藏',
-    doc: '版本串统一升级 build-2.9.0（源码 6 处，r25），#buildTag 由 CSS display:none 隐藏（DOM 保留供溯源，界面不可见）（G41-2）',
-    test: () => (src.match(/build-2\.9\.0/g) || []).length === 6 && !src.includes('build-2.7.0') && !src.includes('build-2.8.0') && /\.buildtag\{[^}]*display:none/.test(src) && src.includes('id="buildTag">build-2.9.0') },
+    doc: '版本串统一升级 build-2.10.0（源码 6 处，r25），#buildTag 由 CSS display:none 隐藏（DOM 保留供溯源，界面不可见）（G41-2）',
+    test: () => (src.match(/build-2\.10\.0/g) || []).length === 6 && !src.includes('build-2.7.0') && !src.includes('build-2.8.0') && /\.buildtag\{[^}]*display:none/.test(src) && src.includes('id="buildTag">build-2.10.0') },
   { id: 'R-26', name: '意见3 总览去沉淀文档统计 + 治理后数据量唯一入口',
     doc: '统计格「沉淀文档」去除；r25 进一步删除与 hero 重复的 stat4x 统计格，治理后数据量由 5 hero 唯一承载（G41-3，r25 去重）',
-    test: () => ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="87815000"') && !ov.includes('<span>沉淀文档</span>') && !ov.includes('份规范文档') && !ov.includes('class="stat4x"') && kHero(ov) === 5 },
+    test: () => ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="91925000"') && !ov.includes('<span>沉淀文档</span>') && !ov.includes('份规范文档') && !ov.includes('class="stat4x"') && kHero(ov) === 11 },
   { id: 'R-27', name: '意见4 解释性文字全部去除',
     doc: '删除 qnote（治理质量底部解释行）、全部 ksub（KPI 卡小字）、ringnote（健康环说明）、svchero .d（累计政务服务调用），总览与管理页均不残留（G41-4）',
     test: () => ['class="qnote"', 'class="ringnote"', 'class="ksub"', '<span class="d">'].every(k => !src.includes(k)) && ['class="qnote"', 'class="ringnote"', 'class="ksub"', '<span class="d">'].every(k => !ov.includes(k)) && !mg2.includes('<span class="d">') },
@@ -165,7 +165,7 @@ const RULES = [
     test: () => src.includes('function startAutoRoll()') && src.includes('function stopAutoRoll()') && src.includes("$$('.apiscroll,.tblscroll,.apiwrap')") && src.includes('el.dataset.pause') && src.includes('el.dataset.dwell') && src.includes('addEventListener(\'mouseenter\'') && src.includes("addEventListener('mouseleave'") && src.includes('startAutoRoll();') && !src.includes('startCarousel') && src.includes('.apiscroll th,.tblscroll th,.apiwrap th{position:sticky') && src.includes('<div class="apiscroll"><table class="dtable2"><thead><tr><th>服务编码</th>') && src.includes('.tblwrap.apiwrap .apiscroll{flex:1;min-height:0}') },
   { id: 'R-31', name: '意见8 治理成果子页去沉淀文档统计 + 体现治理后数据量',
     doc: '数据治理成果页 mgtop / stat4x / 明细表「文档」列 / 详情抽屉「沉淀文档数」全部改为「治理后数据量 / 治理数据量」（gvol 口径）（G41-8）',
-    test: () => mg1.includes('<span>治理后数据量</span>') && mg1.includes('87,815,000') && mg1.includes('治理数据量') && !mg1.includes('<span>沉淀文档</span>') && !mg1.includes('<span>文档</span>') && src.includes("<span class=\"mi\"><b>${fmtN(sumOf(rows,'gvol'))}</b><span>治理后数据量</span></span>") && src.includes('<div><span>治理数据量</span><b>${fmtN(r.gvol)}</b></div>') },
+    test: () => mg1.includes('<span>治理后数据量</span>') && mg1.includes('91,925,000') && mg1.includes('治理数据量') && !mg1.includes('<span>沉淀文档</span>') && !mg1.includes('<span>文档</span>') && src.includes("<span class=\"mi\"><b>${fmtN(sumOf(rows,'gvol'))}</b><span>治理后数据量</span></span>") && src.includes('<div><span>治理数据量</span><b>${fmtN(r.gvol)}</b></div>') },
   { id: 'R-32', name: '意见9 说明文字放到标题后面',
     doc: '总览与场景服务页「完整接口调用明细」的 API 说明、服务类型分布的「场景类型」说明均改为 h4 内 .ht > .hint 同行展示，删除标题下方独立小字行；r25 六库贡献排名标题 hint（产出结果表）沿用同一结构（G41-9 共 4 处；r26 增至 7 处：总览谱系/三项达标/成果类型分布并入同构）',
     test: () => ov.includes('<span class="ht">接口调用明细<span class="hint">') && mg2.includes('<span class="ht">接口调用明细<span class="hint">') && mg2.includes('<span class="ht">服务类型分布<span class="hint">场景类型：') && (src.match(/<span class="ht">/g) || []).length === 7 && src.includes('.pv h4 .ht,.tblwrap h4 .ht{') && src.includes('.tblwrap h4 .ht .hint') && !ov.includes('flex:none;margin-bottom:6px') && !mg2.includes('margin-bottom:6px">API 接口') && !mg2.includes('<div class="scrow">') },
@@ -186,29 +186,43 @@ const RULES = [
 
   /* ===== G43 用户裁决 B 的八条意见验收（R-37–R-42） ===== */
   { id: 'R-37', name: '意见1 R2 KPI 11 卡外框统一（仅数字层级差异化）',
-    doc: 'hero 去渐变与 3px 蓝顶边归白底基线，hero/mini 共享外框与标签样式；数字字号层级保留 hero 28px / mini 17px 深蓝 --bdeep（G43-1，D1 依据：一级结论数 vs 二级佐证数）',
-    test: () => src.includes('.kcard.hero,.kcard.mini{display:flex;flex-direction:column;justify-content:center;padding:8px 12px}') && !src.includes('linear-gradient(160deg,#F2F8FF') && src.includes('.kcard.mini b{font-size:17px;line-height:1.2;color:var(--bdeep)') && src.includes('.kcard.hero b{font-size:28px') && kHero(ov) === 5 },
+    doc: 'r27 反向回补：11 卡统一 hero——渐变底 linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%) + border-top:3px solid var(--bblue) 全量应用；.kcard.mini b{font-size:17px} 历史规则保留但 DOM 不再渲染 mini（G44-1）',
+    test: () => src.includes('.kcard.hero,.kcard.mini{display:flex;flex-direction:column;justify-content:center;padding:8px 12px}') && src.includes('background:linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%);border-top:3px solid var(--bblue)') && src.includes('.kcard.mini b{font-size:17px;line-height:1.2;color:var(--bdeep)') && src.includes('.kcard.hero b{font-size:28px') && kHero(ov) === 11 },
   { id: 'R-38', name: '意见4 R3-3 新增治理后数据量列（六库合计 87,815,000）',
-    doc: '六库治理贡献排名表第 2 列插入「治理后数据量(条)」（colgroup 21/21/12/14/14/18），六库数值静态 fmtN 渲染，合计与 R2 hero / mgtop 三处一致（G43-4）',
-    test: () => ov.includes('治理后数据量(条)') && ov.includes('<colgroup>') && ov.includes('70,500,000') && ov.includes('7,800,000') && ov.includes('5,000,000') && ov.includes('3,700,000') && ov.includes('800,000') && ov.includes('87,815,000') && src.includes('<td class="num">${fmtN(l.gvol)}</td><td class="num">${l.n}</td>') },
+    doc: '六库治理贡献排名表第 2 列「治理后数据量(条)」（colgroup 21/21/12/14/14/18），六库数值静态 fmtN 渲染，合计 91,925,000 与 R2 hero / mgtop 三处一致（G43-4 · r27 扩数同步）',
+    test: () => ov.includes('治理后数据量(条)') && ov.includes('<colgroup>') && ov.includes('73,300,000') && ov.includes('8,700,000') && ov.includes('5,350,000') && ov.includes('3,700,000') && ov.includes('800,000') && ov.includes('91,925,000') && src.includes('<td class="num">${fmtN(l.gvol)}</td><td class="num">${l.n}</td>') },
   { id: 'R-39', name: '意见5 行高重划 46/122/310/280/144（总高守恒 950px）',
     doc: 'R3 386→310 / R4 236→280 / R5 112→144，治理:服务 1.64:1→1.11:1；.ovgov 列宽 1.02/.72/1.26fr；.mggrid 950px（G43-5）',
     test: () => src.includes('grid-template-rows:46px 122px 310px 280px 144px') && src.includes('grid-template-columns:minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr)') && src.includes('.mggrid{height:950px') && src.includes('.qtrk{height:10px}') },
   { id: 'R-40', name: '意见7 管理页 subnav 撤销 + Tab 胶囊悬浮顶栏（main 上移 48px）',
-    doc: '.subnav 整行 display:none!important；#mgTabs 绝对定位于顶栏左侧（悬浮胶囊），返回按钮入 .meta；main top=var(--top)、height=calc(1080px - var(--top))；总览隐藏断言保留（G43-7）',
-    test: () => src.includes('.subnav{display:none!important}') && src.includes('.sub-right{display:none!important}') && src.includes('#mgTabs{position:absolute;left:26px') && src.includes('main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var(--top))') && src.includes('#stage[data-page="overview"] .subnav{display:none}') && (src.match(/id="mgTabs"/g) || []).length === 1 && (src.match(/id="backBtn"/g) || []).length === 1 },
+    doc: '.subnav 整行 display:none!important；r27 改：#mgTabs 绝对定位于顶栏居中并扩为四项菜单（新增 data-mt=home 数据总览返回首页）、#stage[data-page=manage] 时品牌块条件左置（总览页仍居中 R-33）、返回按钮 #backBtn 移除；main top=var(--top)、height=calc(1080px - var(--top))；总览隐藏断言保留（G43-7 · G44-4）',
+    test: () => src.includes('.subnav{display:none!important}') && src.includes('.sub-right{display:none!important}') && src.includes('#mgTabs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)') && src.includes('#stage[data-page="manage"] .topbar .brand{left:26px;transform:translateY(-50%)') && src.includes('data-mt="home"') && (src.match(/id="backBtn"/g) || []).length === 0 && src.includes('main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var(--top))') && src.includes('#stage[data-page="overview"] .subnav{display:none}') && (src.match(/id="mgTabs"/g) || []).length === 1 },
   { id: 'R-41', name: '意见2 总览谱系删「沉淀文档」投影（管理页全量保留）',
-    doc: '总览 R3-1 改 achCoreTypes：4 类图例按分母 14 重算占比（28.6/28.6/21.4/21.4），标题「四类成果构成」+ hint 口径；管理页成果类型分布 5 类全量保留并注明口径（G43-2）',
-    test: () => (ov.match(/data-atype=/g) || []).length === 4 && ov.includes('四类成果构成') && (ov.match(/data-atype="沉淀文档"/g) || []).length === 0 && ov.includes('14 项 · 全量成果 21 项') && bodyOf(mg1).includes('含沉淀文档 7 项') && src.includes('function achCoreTypes()') && src.includes("const types=achCoreTypes(),rank=achRank()") && src.includes("'沉淀文档':'#86909C'") },
+    doc: '总览 R3-1 改 achCoreTypes：4 类图例按核心分母重算占比（r27 扩数后 18 项：27.8/27.8/22.2/22.2），标题「四类成果构成」+ hint 口径；管理页成果类型分布 5 类全量保留并注明口径（G43-2）',
+    test: () => (ov.match(/data-atype=/g) || []).length === 4 && ov.includes('四类成果构成') && (ov.match(/data-atype="沉淀文档"/g) || []).length === 0 && ov.includes('18 项 · 全量成果 25 项') && bodyOf(mg1).includes('含沉淀文档 7 项') && src.includes('function achCoreTypes()') && src.includes("const types=achCoreTypes(),rank=achRank()") && src.includes("'沉淀文档':'#86909C'") },
   { id: 'R-42', name: '意见6+8 接口调用明细更名 + 明细表空态行',
-    doc: '总览与管理页两处「完整接口调用明细」→「接口调用明细」（hint 点明发布/调用状态与调用次数）；renderAccRows/AchRows/SvcRows/全量查询弹窗接入 emptyRow 空态（G43-6/8）',
+    doc: '总览与管理页两处「完整接口调用明细」→「接口调用明细」（hint 点明发布/调用状态与调用次数）；renderAccRows/AchRows/SvcRows/全量查询弹窗接入 emptyRow 空态（G43-6/8）；r27 增补 unitSummary emptyRow(5) 与接口明细 emptyRow(9)（G44-5）',
     test: () => ov.includes('<span class="ht">接口调用明细<span class="hint">API 接口 · 全量') && mg2.includes('<span class="ht">接口调用明细<span class="hint">API 接口 · 全量') && ov.includes('发布/调用状态与调用次数逐条可查') && mg2.includes('发布/调用状态与调用次数逐条可查') && src.includes('function emptyRow(') && src.includes("||emptyRow(11)") && src.includes("||emptyRow(10)") && src.includes("||emptyRow(13)") && !ov.includes('完整接口调用明细') && !mg2.includes('完整接口调用明细') },
+
+  /* ===== G44 用户裁决 B 的五条意见验收（R-43–R-46） ===== */
+  { id: 'R-43', name: '意见1 R2 11 卡统一 hero（渐变+3px 蓝顶边+单位行）',
+    doc: 'renderOvKpis 合并为 11 项同构 hero 数组（const cards，krow 数字+单位行，data-dec 透传），全量应用 linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%) 与 border-top:3px solid var(--bblue)；六张原 mini 卡补单位（个/项/GB/家/项/项），存储总量保留 1 位小数（G44-1）',
+    test: () => kHero(ov) === 11 && kMini(ov) === 0 && ov.includes('<span class="ku">条</span>') && ov.includes('<span class="ku">GB</span>') && ov.includes('<span class="ku">家</span>') && ov.includes('data-dec="1"') && src.includes('.kcard.hero,.kcard.mini{position:relative;background:linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%);border-top:3px solid var(--bblue)') && src.includes('const cards=[') },
+  { id: 'R-44', name: '意见2 R4 列宽对齐 R3 + gap 10px + 成效横排',
+    doc: '.ovsvc 与 .ovgov 同列宽 minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr)，两区 gap 12→10px；R4-1 改 .svcrow 横排（ringcol 环左 + stat3x 纵列三行右）；hbar lbl 140→100px / val 150→138px；接口名称列 max-width:300px 防撑表（G44-2）',
+    test: () => src.includes('.ovsvc{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr);gap:10px;min-height:0}') && (src.match(/grid-template-columns:minmax\(0,1\.02fr\) minmax\(0,\.72fr\) minmax\(0,1\.26fr\)/g) || []).length === 2 && src.includes('#ovSvc .svcrow{flex:1;display:flex;align-items:center;gap:20px;min-height:0}') && ov.includes('class="svcrow"') && src.includes('.ovsvc .hbar .lbl{width:100px}') && src.includes('.ovsvc .hbar .val{width:138px}') },
+  { id: 'R-45', name: '意见3 R5 六库卡方案 A（6 指标占全区比 + 目录贡献）',
+    doc: 'dual 应建·已录行删除（清单态 134 条口径归档）；.m6 3×2 网格承载 接入数据量/治理后数据量/接入目录数/治理字段数/场景服务项/接口调用次数 六指标（本库值+单位+占全区比）；libbar 分母改全区接入目录数，.lhshare 目录贡献与条形同值（G44-3）',
+    test: () => !ov.includes('应建') && !ov.includes('已录') && (ov.match(/class="m6"/g) || []).length === 6 && (ov.match(/占全区 /g) || []).length >= 30 && ov.includes('class="lhshare"') && src.includes('const share=(a.n/Math.max(1,A.n)*100).toFixed(1)') && src.includes('pc(a.recs,A.recs)') && src.includes('pc(s.calls,S.calls)') && !src.includes("应建 ${l.should}") },
+  { id: 'R-46', name: '意见4+5 管理页顶栏菜单化 + 搜索增强 + 筛选值域修复',
+    doc: '仅管理页：品牌块左置（#stage[data-page=manage] 条件覆盖）+ #mgTabs 居中四项菜单（数据总览 data-mt=home 返回首页 + 三模块）+ #backBtn 移除（HTML/JS 三处引用全清）；筛选修复 libMatch 双向兼容库 key/中文名（三处 flt 接入）；搜索框 .search.msearch 250px 胶囊放大镜聚焦光晕 type=search 原生清除 + 三处重置筛选按钮 + unitSummary emptyRow(5)/接口明细 emptyRow(9) 空态（G44-4/5）',
+    test: () => src.includes('function libMatch(rlib,f)') && (src.match(/libMatch\(r\.lib,f\.lib\)/g) || []).length === 3 && src.includes('.search.msearch{width:250px;height:30px') && (src.match(/type="search" class="search msearch"/g) || []).length === 3 && (src.match(/class="backbtn mreset"/g) || []).length === 3 && src.includes("if(b.dataset.mt==='home'){setPage('page-overview');}") && src.includes('function bindReset(fkey)') && src.includes('||emptyRow(5)') && src.includes('||emptyRow(9)') && src.includes('全量 ${AGG.acc.n} 条 · 当前筛选 ${rows.length} 条') },
 ];
 
 
 /* ---- 执行 ---- */
 let fails = 0;
-console.log('=== verify-rules.js · build-2.9.0（PRD v2.2.0 · N4 r26 · G43 八条意见）===');
+console.log('=== verify-rules.js · build-2.10.0（PRD v2.2.0 · N4 r26 · G43 八条意见）===');
 console.log('渲染面：总览 ov / 管理页 mg0 接入 / mg1 成果 / mg2 服务（' + path.basename(CHROME) + '）');
 console.log('模板断言：' + tplMsg);
 for (const r of RULES) {

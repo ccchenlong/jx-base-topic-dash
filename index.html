@@ -667,7 +667,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 /* ---------- N4 工作流产物：顶栏版本标识 ---------- */
 .buildtag{display:none;font-size:10px;letter-spacing:.08em;color:#6B83FB;border:1px solid rgba(22,119,255,.28);background:rgba(22,119,255,.07);padding:2px 8px;border-radius:9px;font-family:Bahnschrift,Consolas,monospace;white-space:nowrap;align-self:center}
 
-/* ========== v2.2.0 新增样式（build-2.9.0 · N4 r23 界面重构）：统一标签体系 + 总览/管理页 ========== */
+/* ========== v2.2.0 新增样式（build-2.10.0 · N4 r23 界面重构）：统一标签体系 + 总览/管理页 ========== */
 :root{--bblue:#1677FF;--bdeep:#0B4FD6;--blight:#EDF3FE;--bline:#D9E6F8;--bg:#F7FAFF;
   --blue1:#1677FF;--blue2:#2E7CF6;--blue3:#5A8CFF;--blue4:#74A8FF;
   --org1:#FA8C16;--org2:#FFA940;--green:#52C41A;--amber:#FAAD14;--red:#F5222D;--slate:#86909C}
@@ -762,8 +762,8 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 #stage[data-page="overview"] main{top:var(--top);height:calc(1080px - var(--top))}
 .ovwrap{height:950px;display:grid;gap:12px;grid-template-rows:46px 122px 310px 280px 144px}
 .ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(6,1fr);gap:10px;min-height:0}
-.ovgov{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr);gap:12px;min-height:0}
-.ovsvc{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.1fr);gap:12px;min-height:0}
+.ovgov{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr);gap:10px;min-height:0}
+.ovsvc{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.72fr) minmax(0,1.26fr);gap:10px;min-height:0}
 #page-overview .pv,#page-manage .pv{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .pv h4{flex:none}
 .pv h4 .go{font-size:11px;color:var(--bblue);cursor:pointer;font-weight:400}
@@ -779,6 +779,8 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 /* KPI 双组：4 hero + 6 mini */
 /* N4 r26 · 意见1：R2 11 卡统一白底基线外框，仅数字字号层级差异化（hero 28 / mini 17，D1） */
 .kcard.hero,.kcard.mini{display:flex;flex-direction:column;justify-content:center;padding:8px 12px}
+/* N4 r27 · 意见1：R2 11 卡统一 hero——渐变底 + 3px 蓝顶边全量应用（G44-1，回补 r23 hero 视觉） */
+.kcard.hero,.kcard.mini{position:relative;background:linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%);border-top:3px solid var(--bblue)}
 .kcard.hero .kt,.kcard.mini .kt{font-size:12px;color:var(--muted);margin-bottom:3px}
 .kcard.hero .krow,.kcard.mini .krow{display:flex;align-items:baseline;gap:4px}
 .kcard.hero b{font-size:28px;line-height:1.1;color:var(--bdeep);font-variant-numeric:tabular-nums}
@@ -834,8 +836,8 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 .ringnote{text-align:center;font-size:10px;color:var(--dim);line-height:1.5;flex:none}
 .apiscroll{flex:1;overflow:auto;min-height:0;scrollbar-width:none}
 .apiscroll::-webkit-scrollbar,.tblscroll::-webkit-scrollbar,.apiwrap::-webkit-scrollbar{display:none}
-.ovsvc .hbar .lbl{width:140px}
-.ovsvc .hbar .val{width:150px}
+.ovsvc .hbar .lbl{width:100px}
+.ovsvc .hbar .val{width:138px}
 .hbar .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
 /* 六库身份卡（R5 112px） */
 #ovCards{margin-bottom:0}
@@ -890,7 +892,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 /* 意见7：管理页 subnav 撤销，Tab 胶囊悬浮于顶栏左侧（.topbar 为 positioned 祖先），main 两页统一上移 48px */
 .subnav{display:none!important}
 .sub-right{display:none!important}
-#mgTabs{position:absolute;left:26px;top:50%;transform:translateY(-50%);margin:0;gap:4px;
+#mgTabs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;gap:4px;
   background:rgba(255,255,255,.82);padding:4px 6px;border-radius:999px;border:1px solid var(--bline);
   box-shadow:0 2px 10px rgba(22,119,255,.14);backdrop-filter:blur(8px);z-index:41}
 #mgTabs button{border:0;background:transparent;border-radius:999px;padding:6px 22px;font-size:13px;color:var(--muted)}
@@ -910,6 +912,34 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 #ovGov .libmatrix .trk{height:10px}
 /* 意见8：明细表空态行 */
 .mggrid .emptytr td,.tblwrap .emptytr td{text-align:center;color:var(--slate);padding:24px 0}
+/* ========== N4 r27（G44 五条意见）：全卡 hero / R4 对齐 / R5 方案A / 顶栏菜单 / 搜索增强 ========== */
+/* 意见2：R4-1 服务成效横排（环左 + stat3x 纵列三行），280px 行内布满 */
+#ovSvc .svcrow{flex:1;display:flex;align-items:center;gap:20px;min-height:0}
+#ovSvc .svcrow .ringcol{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+#ovSvc .svcrow .stat3x{flex:1;min-width:0;margin-top:0;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:8px}
+#ovSvc .svcrow .stat3x>div{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;text-align:left}
+#ovSvc .svcrow .stat3x b{font-size:17px}
+#ovSvc .svcrow .stat3x span{font-size:11px}
+#ovSvc .dtable2 td:first-child{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+/* 意见3：R5 六库卡 6 指标 2×3 网格 + 目录贡献占比（dual 双口径小字行废止，清单态口径归档 R-01） */
+.lcard .lh .lhshare{font-size:10px;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lcard .lh .lhshare b{font-size:11px;font-family:Bahnschrift,Consolas,monospace;color:var(--bblue);margin-left:2px}
+.lcard .m6{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:4px 10px;margin-top:2px}
+.lcard .m6>div{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.lcard .m6 .t{font-size:10px;color:var(--dim);line-height:1.2;white-space:nowrap}
+.lcard .m6 .vi{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;white-space:nowrap}
+.lcard .m6 .vi b{font-size:13px;font-family:Bahnschrift,Consolas,monospace;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.lcard .m6 .vi .u{font-size:10px;color:var(--slate)}
+.lcard .m6 .vi .r{font-size:10px;color:var(--dim);white-space:nowrap}
+/* 意见4：管理页品牌块左置 + #mgTabs 居中四项菜单（总览页 .topbar .brand 居中样式保留不变） */
+#stage[data-page="manage"] .topbar .brand{left:26px;transform:translateY(-50%)}
+/* 意见5：管理页搜索框增强（250px 胶囊 + 放大镜 + 聚焦光晕 + 原生清除）+ 重置筛选 */
+.search.msearch{width:250px;height:30px;padding:0 32px;border:1px solid #BBD6FF;background:#F2F7FF;border-radius:999px;font-size:12px;color:var(--text);outline:none;transition:border-color .2s,background-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386909C' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:14px 14px}
+.search.msearch::placeholder{color:var(--dim)}
+.search.msearch:hover{border-color:var(--bblue)}
+.search.msearch:focus{background-color:#fff;border-color:var(--bblue);box-shadow:0 0 0 3px rgba(22,119,255,.14)}
+.search.msearch::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:13px;height:13px;cursor:pointer;background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386909C' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") no-repeat center/contain}
+.mreset{flex:none;height:30px;padding:0 14px;border-radius:999px;font-size:12px;display:inline-flex;align-items:center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -952,13 +982,13 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
       <!-- r23：主导航仅剩「库资源门户」一个入口且默认页即该页，按钮多余，整块移除文字（空容器保留以维持顶栏 flex 布局）；从页面直接进入：默认页=库资源门户，库卡进入人口库详情，左上返回按钮回门户 -->
     </nav>
     <div class="mtabs" id="mgTabs" style="display:none">
+      <button data-mt="home">数据总览</button>
       <button data-mt="0" class="on">数据接入</button>
       <button data-mt="1">数据治理成果</button>
       <button data-mt="2">场景服务</button>
     </div>
     <div class="meta">
-      <div class="buildtag" id="buildTag">build-2.9.0</div>
-      <button class="backbtn" id="backBtn" style="display:none">返回数据总览</button>
+      <div class="buildtag" id="buildTag">build-2.10.0</div>
       <div class="clock"><b id="clock">15:41:02</b><span id="today">2026.11.17 星期二</span></div>
       <button class="iconbtn" id="tourBtn" title="展陈巡播">▶</button>
       <button class="iconbtn" id="fullBtn" title="全屏">⛶</button>
@@ -1006,7 +1036,8 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 </div></div>
 <script>
 /* =====================================================================
-   build-2.9.0（PRD v2.2.0 · N4 r26 · G43 优化）changelog（r25 及以前为历史层）：
+   build-2.10.0（PRD v2.2.0 · N4 r27 · G44 优化）changelog（r25 及以前为历史层）：
+   ◆ r27（G44 五条意见）：① R2 11 卡统一 hero——渐变底 linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%) + 3px 蓝顶边全量应用，11 卡同构（标题行+数字+单位行），mini 补单位（个/项/GB/家/项/项）；② R4 与 R3 列宽对齐（.ovsvc 改 1.02/.72/1.26fr）+ 两区 gap 12→10px，服务成效改 .svcrow 横排（环+stat3x 纵列三行）；③ R5 方案 A——六库卡删「应建·已录」，改 6 指标（接入数据量/治理后数据量/接入目录数/治理字段数/场景服务项/接口调用次数）2×3 网格、每项含「占全区」比，libbar 分母改全区接入目录数（R-01 清单态口径归档）；④ 管理页顶栏菜单化（仅管理页生效，总览页品牌保持居中）：品牌块左置、#mgTabs 居中扩为四项（新增「数据总览」返回首页）、移除「返回数据总览」按钮；⑤ 筛选值域修复（libMatch 双向兼容库 key/中文名，修复点「所属库」chip 即 0 行的缺陷）+ 搜索框增强（250px 胶囊放大镜+聚焦光晕）+ 重置筛选按钮 + 供数单位汇总/接口明细空态；MOCK 扩充：ACC+6（SJ-2026-019~024 六库各 1）/ ACH+4（ZL-2026-023~026 四类各 1）/ SVC+4（CJ-2026-017~020 避开 API 接口保明细 10 条），A.recs=98,927,536 / H.gvol=91,925,000 / S.calls=6,766,960。
    ◆ r26（G43 八条意见）：① R2 KPI 11 卡统一外框——去 hero 渐变与 3px 蓝顶边、归白底基线，仅数字字号层级差异化（hero 28px / mini 17px，D1 依据：一级结论数 vs 二级佐证数）；② 总览谱系删「沉淀文档」投影（achCoreTypes 按剩余 14 项重算占比，管理页 5 类全量台账保留可查——更正 r24 ③⑧「全部去除」表述），标题改「四类成果构成」；③ R3-2 三项达标保留（总览唯一质量类指标）并压缩列宽让渡给 R3-3；④ R3-3 新增「治理后数据量(条)」列（六库合计 87,815,000 与 hero/mgtop 三处一致）；⑤ 行高重划 46/122/310/280/144（总高守恒 950px，治理:服务 1.64:1→1.11:1）；⑥ 「完整接口调用明细」改「接口调用明细」（总览+管理页两处，hint 点明发布/调用状态与调用次数）；⑦ 管理页 subnav 撤销——Tab 胶囊悬浮于顶栏左侧、返回按钮移入右上 meta，main 上移 48px（mggrid 902→950px，明细首屏多显约 1.6 行）；⑧ 明细表空态行 + 成果类型分布口径 hint（真实零值 0 与未知「—」口径不变）。
    ◆ r25（G42 领导视角界面优化）：① 色彩体系统一为「蓝阶 + 橙阶 + 绿/红语义 + 中性灰」4 色相——blue4 平缓化（#1E9FFF→#74A8FF）、删除紫/青（成果/服务/场景类型标签重映射）、明细表所属库彩色标签改纯文本+库色点（.libcell）、六库卡去重名标签；② KPI 层级强化——hero 26→28px、mini 21→17px；③ 重复模块归并——总览 stat4x（与 hero 重复）与治理亮点 qhi（与 KPI 重复）删除、服务成效大数删除改「正常率环」、管理页 stat4x/stat3x/svchero（与 mgtop 重复）删除、产出结果表并入排名标题 hint；④ 三项达标改 .qfill 均布铺满；⑤ 健康环 88→110px。
    ⓪ r24（G41 十条意见）：① KPI 改 5 hero——接入数据量与治理后数据量并列展示（MOCK_ACH 补 gvol 字段 + runAgg 聚合）；
@@ -1088,6 +1119,8 @@ const LIBS=[
   {key:'death',    name:'死亡人员专题库', type:'专题库', c:'var(--org2)',  lead:'省民政厅',   should:1,  scope:'医学死亡、殡葬火化、户籍注销等死亡人员信息'}
 ];
 const libOf=n=>LIBS.find(l=>l.name===n||l.key===n); /* 兼容中文名（导入映射）与库 key（明细记录） */
+/* N4 r27 · 意见5：库筛选值域双向兼容——chip 传中文名、总览卡/矩阵/导入传 key，两种来源均可命中（修复点「所属库」即 0 行的缺陷） */
+function libMatch(rlib,f){if(!f)return true;const lr=libOf(rlib),lf=libOf(f);return rlib===f||(!!lr&&lr.name===f)||(!!lf&&lf.key===rlib);}
 
 /* ================= 统一标签体系（F-201 / R-16）：10 类标签族，同类标签全站唯一样式 ================= */
 const TAG_DEFS={
@@ -1136,7 +1169,13 @@ const MOCK_ACC=[
  {id:'SJ-2026-015',lib:'marriage',name:'婚姻案件信息',code:'HY-ML-002',unit:'省法院',src:'平台同步',scope:'涉婚姻家庭案件信息',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:12,recs:186204,prev:184552,gb:0.5,freq:'每周',upd:'已更新',share:'不予共享',open:'不开放'},
  {id:'SJ-2026-016',lib:'marriage',name:'涉外婚姻登记信息',code:'HY-ML-003',unit:'省民政厅',src:'人工报送',scope:'涉外婚姻登记记录',t1:PERIOD.t1,t2:PERIOD.t2,st:'作废',note:'统计口径与婚姻登记结构化数据重复，重复登记记录作废留痕',fields:10,recs:12306,prev:12290,gb:0.1,freq:'每月',upd:'已更新',share:'有条件共享',open:'不开放'},
  {id:'SJ-2026-017',lib:'death',name:'医学死亡证明信息',code:'SW-ML-001',unit:'省卫健委',src:'系统对接',scope:'医疗机构签发死亡证明',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:16,recs:486352,prev:481204,gb:0.6,freq:'每周',upd:'已更新',share:'有条件共享',open:'不开放'},
- {id:'SJ-2026-018',lib:'death',name:'殡葬火化信息',code:'SW-ML-002',unit:'省民政厅',src:'系统对接',scope:'全省殡葬服务机构火化记录',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:13,recs:322845,prev:319672,gb:0.4,freq:'每周',upd:'已更新',share:'有条件共享',open:'不开放'}
+ {id:'SJ-2026-018',lib:'death',name:'殡葬火化信息',code:'SW-ML-002',unit:'省民政厅',src:'系统对接',scope:'全省殡葬服务机构火化记录',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:13,recs:322845,prev:319672,gb:0.4,freq:'每周',upd:'已更新',share:'有条件共享',open:'不开放'},
+ {id:'SJ-2026-019',lib:'pop',name:'人口迁入迁出信息',code:'RK-ML-006',unit:'省公安厅',src:'系统对接',scope:'全省人口迁移流动要素',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:15,recs:218435,prev:213980,gb:0.9,freq:'每日',upd:'已更新',share:'无条件共享',open:'有条件开放'},
+ {id:'SJ-2026-020',lib:'legal',name:'市场主体行政许可信息',code:'FR-ML-004',unit:'省市场监管局',src:'平台同步',scope:'全省市场主体行政许可',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:31,recs:5621874,prev:5530412,gb:2.6,freq:'每日',upd:'已更新',share:'无条件共享',open:'有条件开放'},
+ {id:'SJ-2026-021',lib:'credit',name:'信用修复记录信息',code:'XY-ML-004',unit:'省发改委',src:'系统对接',scope:'信用修复流程与结果',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:18,recs:436512,prev:429875,gb:0.6,freq:'每周',upd:'已更新',share:'有条件共享',open:'有条件开放'},
+ {id:'SJ-2026-022',lib:'geo',name:'基础测绘控制点成果',code:'DL-ML-003',unit:'省自然资源厅',src:'系统对接',scope:'全省基础测绘控制点成果',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:11,recs:38426,prev:38102,gb:12.8,freq:'每年',upd:'已更新',share:'无条件共享',open:'开放'},
+ {id:'SJ-2026-023',lib:'marriage',name:'婚姻登记诚信承诺信息',code:'HY-ML-004',unit:'省民政厅',src:'平台同步',scope:'婚姻登记诚信承诺记录',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:9,recs:726438,prev:715903,gb:0.3,freq:'每周',upd:'未更新',share:'有条件共享',open:'不开放'},
+ {id:'SJ-2026-024',lib:'death',name:'死亡人员户籍注销信息',code:'SW-ML-003',unit:'省公安厅',src:'平台同步',scope:'户籍注销死亡人员信息',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',fields:14,recs:1563942,prev:1548203,gb:0.5,freq:'每日',upd:'已更新',share:'有条件共享',open:'不开放'}
 ];
 /* 治理成果明细（19 字段）：恰 7 条沉淀文档（SA-1 方案 a：聚合沉淀文档数=7 与台账一致），覆盖 5 类成果类型 */
 const MOCK_ACH=[
@@ -1161,7 +1200,11 @@ const MOCK_ACH=[
  {id:'ZL-2026-019',lib:'geo',name:'《地理空间数据服务使用手册》',code:'DL-CG-003',atype:'沉淀文档',unit:'省自然资源厅',src:'平台同步',scope:'地理信息服务手册',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:0,fixes:0,tables:0,docs:1,rate:0,qcpass:0,gvol:0,time:'2026-11-08'},
  {id:'ZL-2026-020',lib:'marriage',name:'《婚姻登记数据质量白皮书》',code:'HY-CG-003',atype:'沉淀文档',unit:'省民政厅',src:'人工报送',scope:'婚姻数据质量白皮书',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:0,fixes:0,tables:0,docs:1,rate:0,qcpass:0,gvol:0,time:'2026-11-10'},
  {id:'ZL-2026-021',lib:'death',name:'《死亡人员专题库建设方案》',code:'SW-CG-002',atype:'沉淀文档',unit:'省民政厅',src:'人工报送',scope:'专题库建设方案文档',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:0,fixes:0,tables:0,docs:1,rate:0,qcpass:0,gvol:0,time:'2026-11-12'},
- {id:'ZL-2026-022',lib:'pop',name:'《数据治理典型场景案例集》',code:'RK-CG-006',atype:'沉淀文档',unit:'省公安厅',src:'人工报送',scope:'治理案例集文档',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:0,fixes:0,tables:0,docs:1,rate:0,qcpass:0,gvol:0,time:'2026-11-20'}
+ {id:'ZL-2026-022',lib:'pop',name:'《数据治理典型场景案例集》',code:'RK-CG-006',atype:'沉淀文档',unit:'省公安厅',src:'人工报送',scope:'治理案例集文档',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:0,fixes:0,tables:0,docs:1,rate:0,qcpass:0,gvol:0,time:'2026-11-20'},
+ {id:'ZL-2026-023',lib:'pop',name:'人口库字段完整性提升治理',code:'RK-CG-007',atype:'字段治理',unit:'省公安厅',src:'系统对接',scope:'人口库字段完整率提升',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:86,fixes:154,tables:2,docs:0,rate:97,qcpass:99.0,gvol:2800000,time:'2026-11-22'},
+ {id:'ZL-2026-024',lib:'legal',name:'法人全景专题成果表产出',code:'FR-CG-006',atype:'结果表产出',unit:'省市场监管局',src:'系统对接',scope:'法人全景专题成果表',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:64,fixes:0,tables:3,docs:0,rate:100,qcpass:99.2,gvol:900000,time:'2026-11-24'},
+ {id:'ZL-2026-025',lib:'credit',name:'信用代码歧义数据修复',code:'XY-CG-004',atype:'数据修复',unit:'省发改委',src:'平台同步',scope:'统一社会信用代码歧义修复',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:36,fixes:287,tables:0,docs:0,rate:100,qcpass:99.1,gvol:350000,time:'2026-11-26'},
+ {id:'ZL-2026-026',lib:'geo',name:'地理要素采集技术规范',code:'DL-CG-004',atype:'标准规范',unit:'省自然资源厅',src:'平台同步',scope:'地理要素采集技术规范',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',gfields:14,fixes:0,tables:0,docs:0,rate:100,qcpass:100,gvol:60000,time:'2026-11-28'}
 ];
 /* 场景服务明细（20 字段）：完整接口调用明细口径（R-04，不再截取子集） */
 const MOCK_SVC=[
@@ -1180,7 +1223,11 @@ const MOCK_SVC=[
  {id:'CJ-2026-013',lib:'death',name:'殡葬服务网点查询页面',code:'SW-FW-002',stype:'页面查询',sctype:'数据查询',pub:'已下线',call:'暂停调用',calls:23415,subs:0,unit:'省民政厅',src:'人工报送',scope:'殡葬网点查询页',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'服务改版升级中，旧版已下线（调用为历史累计值）',target:'社会公众',since:'2025-04-25'},
  {id:'CJ-2026-014',lib:'pop',name:'人口分布分析专题数据包',code:'RK-FW-004',stype:'文件下载',sctype:'分析研判',pub:'试运行',call:'暂停调用',calls:3208,subs:0,unit:'省公安厅',src:'人工报送',scope:'人口分布专题数据包',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'数据更新中，暂停调用',target:'省直部门',since:'2026-10-30'},
  {id:'CJ-2026-015',lib:'legal',name:'法人风险研判数据接口',code:'FR-FW-003',stype:'API接口',sctype:'分析研判',pub:'未发布',call:'暂停调用',calls:0,subs:0,unit:'省市场监管局',src:'平台同步',scope:'法人风险研判模型数据接口',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'联调测试中，未发布',target:'省直部门',since:'—'},
- {id:'CJ-2026-016',lib:'credit',name:'信用修复结果下载',code:'XY-FW-003',stype:'文件下载',sctype:'公示公开',pub:'已下线',call:'调用正常',calls:45267,subs:0,unit:'省发改委',src:'平台同步',scope:'信用修复结果文件',t1:PERIOD.t1,t2:PERIOD.t2,st:'作废',note:'服务并入信用报告查询接口，原登记作废留痕',target:'社会公众',since:'2025-06-30'}
+ {id:'CJ-2026-016',lib:'credit',name:'信用修复结果下载',code:'XY-FW-003',stype:'文件下载',sctype:'公示公开',pub:'已下线',call:'调用正常',calls:45267,subs:0,unit:'省发改委',src:'平台同步',scope:'信用修复结果文件',t1:PERIOD.t1,t2:PERIOD.t2,st:'作废',note:'服务并入信用报告查询接口，原登记作废留痕',target:'社会公众',since:'2025-06-30'},
+ {id:'CJ-2026-017',lib:'pop',name:'人口迁移动态订阅推送',code:'RK-FW-005',stype:'订阅推送',sctype:'分析研判',pub:'已发布',call:'调用正常',calls:8420,subs:25,unit:'省公安厅',src:'系统对接',scope:'人口迁移动态指标推送',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',target:'订阅用户',since:'2026-06-18'},
+ {id:'CJ-2026-018',lib:'legal',name:'企业信用综合查询页面',code:'FR-FW-004',stype:'页面查询',sctype:'数据查询',pub:'已发布',call:'调用正常',calls:156742,subs:0,unit:'省市场监管局',src:'系统对接',scope:'企业信用信息综合查询页',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',target:'社会公众',since:'2026-03-20'},
+ {id:'CJ-2026-019',lib:'credit',name:'信用评价报告批量下载',code:'XY-FW-004',stype:'文件下载',sctype:'公示公开',pub:'已发布',call:'调用正常',calls:65432,subs:3,unit:'省发改委',src:'系统对接',scope:'信用评价报告批量下载',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',target:'省直部门',since:'2026-05-10'},
+ {id:'CJ-2026-020',lib:'geo',name:'地图服务查询页面',code:'DL-FW-003',stype:'页面查询',sctype:'其他',pub:'试运行',call:'调用正常',calls:12340,subs:0,unit:'省自然资源厅',src:'系统对接',scope:'地理信息在线查询服务页',t1:PERIOD.t1,t2:PERIOD.t2,st:'正常',note:'',target:'全省开放',since:'2026-09-01'}
 ];
 
 /* ================= 聚合引擎（C-09 自洽：平台汇总一律由明细聚合生成，过滤 状态=作废） ================= */
@@ -1241,19 +1288,19 @@ let MT=0;
 function fltAcc(){
   const f=FT.acc,q=f.q.trim();
   return MOCK_ACC.filter(r=>r.st!=='作废')
-    .filter(r=>(!f.lib||r.lib===f.lib)&&(!f.share||r.share===f.share)&&(!f.open||r.open===f.open)&&(!f.upd||r.upd===f.upd))
+    .filter(r=>(!f.lib||libMatch(r.lib,f.lib))&&(!f.share||r.share===f.share)&&(!f.open||r.open===f.open)&&(!f.upd||r.upd===f.upd))
     .filter(r=>!q||r.name.includes(q)||r.code.includes(q)||r.unit.includes(q));
 }
 function fltAch(){
   const f=FT.ach,q=f.q.trim();
   return MOCK_ACH.filter(r=>r.st!=='作废')
-    .filter(r=>(!f.lib||r.lib===f.lib)&&(!f.atype||r.atype===f.atype))
+    .filter(r=>(!f.lib||libMatch(r.lib,f.lib))&&(!f.atype||r.atype===f.atype))
     .filter(r=>!q||r.name.includes(q)||r.code.includes(q)||r.unit.includes(q));
 }
 function fltSvc(){
   const f=FT.svc,q=f.q.trim();
   return MOCK_SVC.filter(r=>r.st!=='作废')
-    .filter(r=>(!f.lib||r.lib===f.lib)&&(!f.stype||r.stype===f.stype)&&(!f.pub||r.pub===f.pub))
+    .filter(r=>(!f.lib||libMatch(r.lib,f.lib))&&(!f.stype||r.stype===f.stype)&&(!f.pub||r.pub===f.pub))
     .filter(r=>!q||r.name.includes(q)||r.code.includes(q)||r.unit.includes(q));
 }
 
@@ -1298,24 +1345,22 @@ function renderOvLead(){
 /* R2 KPI：5 hero 大数 + 6 mini 次级（r24 意见1：接入数据量与治理后数据量并列展示；意见4：去解释性小字） */
 function renderOvKpis(){
   const A=AGG.acc,H=AGG.ach,S=AGG.svc;
-  const hero=[
-    [A.recs,'接入数据量','条'],
-    [H.gvol,'治理后数据量','条'],
-    [H.n,'治理成果','项'],
-    [H.fixes,'修复数据问题','个'],
-    [S.calls,'政务服务调用','次']
-  ];
-  const mini=[
-    [A.n,'接入目录',0],
-    [A.fields,'接入字段',0],
-    [A.gb,'存储总量（GB）',1],
-    [A.units.size,'供数单位',0],
-    [H.gfields,'治理字段',0],
-    [S.n,'场景服务',0]
+  /* N4 r27 · 意见1：R2 11 卡统一 hero 同构（标题行 + 数字+单位行），全卡渐变底+3px 蓝顶边；存储总量保留 1 位小数 */
+  const cards=[
+    [A.recs,'接入数据量','条',0],
+    [H.gvol,'治理后数据量','条',0],
+    [H.n,'治理成果','项',0],
+    [H.fixes,'修复数据问题','个',0],
+    [S.calls,'政务服务调用','次',0],
+    [A.n,'接入目录','个',0],
+    [A.fields,'接入字段','项',0],
+    [A.gb,'存储总量','GB',1],
+    [A.units.size,'供数单位','家',0],
+    [H.gfields,'治理字段','项',0],
+    [S.n,'场景服务','项',0]
   ];
   $('#ovKpis').innerHTML=
-    hero.map(([v,l,u])=>`<div class="kcard hero"><span class="kt">${l}</span><span class="krow"><b data-to="${v}" data-dec="0">0</b><span class="ku">${u}</span></span></div>`).join('')
-    +mini.map(([v,l,dec])=>`<div class="kcard mini"><span class="kt">${l}</span><b data-to="${v}" data-dec="${dec}">0</b></div>`).join('');
+    cards.map(([v,l,u,dec])=>`<div class="kcard hero"><span class="kt">${l}</span><span class="krow"><b data-to="${v}" data-dec="${dec}">0</b><span class="ku">${u}</span></span></div>`).join('');
 }
 /* R3 治理成效主区：成果谱系 ｜ 三项达标 ｜ 六库治理贡献排名 */
 function renderOvGov(){
@@ -1324,7 +1369,7 @@ function renderOvGov(){
   const cov=LIBS.filter(l=>(H.byLib[l.key]||{n:0}).n>0).length;
   const maxFix=Math.max(1,...rank.map(r=>r.fixes));
   $('#ovGov').innerHTML=
-    `<div class="pv"><h4><span class="ht">治理成果谱系 · 四类成果构成<span class="hint">14 项 · 全量成果 21 项（沉淀文档另计）</span></span><span class="go">查看全部 →</span></h4>
+    `<div class="pv"><h4><span class="ht">治理成果谱系 · 四类成果构成<span class="hint">18 项 · 全量成果 25 项（沉淀文档另计）</span></span><span class="go">查看全部 →</span></h4>
       <div class="stackbar">${types.map(t=>`<i style="width:${t.p}%;background:${t.c}" title="${esc(t.v)} ${t.n} 项"></i>`).join('')}</div>
       <div class="dist5">${types.map(t=>`<div class="legrow" data-atype="${esc(t.v)}"><i class="sw" style="background:${t.c}"></i><span class="nm">${esc(t.v)}</span><span class="trk"><i style="width:${t.p}%;background:${t.c}"></i></span><span class="nv">${t.n} 项 · ${t.p}%</span></div>`).join('')}</div>
       </div>`
@@ -1354,8 +1399,8 @@ function renderOvSvc(){
   const maxCall=Math.max(1,...rank.map(r=>r.calls));
   $('#ovSvc').innerHTML=
     `<div class="pv"><h4>服务成效 · 数据用起来</h4>
-      <div class="ringx" style="background:conic-gradient(var(--green) 0 ${p1.toFixed(1)}%,var(--red) ${p1.toFixed(1)}% ${(p1+p2).toFixed(1)}%,var(--org1) ${(p1+p2).toFixed(1)}% 100%)"><div class="rc"><b>${rate}%</b><span>调用正常率</span></div></div>
-      <div class="stat3x"><div><b>${S.n}</b><span>服务项</span></div><div><b>${S.subs}</b><span>订阅用户</span></div><div><b>${cur}</b><span>调用正常</span></div></div></div>`
+      <div class="svcrow"><div class="ringcol"><div class="ringx" style="background:conic-gradient(var(--green) 0 ${p1.toFixed(1)}%,var(--red) ${p1.toFixed(1)}% ${(p1+p2).toFixed(1)}%,var(--org1) ${(p1+p2).toFixed(1)}% 100%)"><div class="rc"><b>${rate}%</b><span>调用正常率</span></div></div></div>
+      <div class="stat3x"><div><b>${S.n}</b><span>服务项</span></div><div><b>${S.subs}</b><span>订阅用户</span></div><div><b>${cur}</b><span>调用正常</span></div></div></div></div>`
     +`<div class="pv"><h4>六库服务贡献<span class="go">全量明细 →</span></h4>
       <div class="dist5">${rank.map(l=>`<div class="hbar"><span class="lbl"><i class="sw" style="background:${l.c}"></i>${esc(l.name)}</span><span class="trk"><i style="width:${(l.calls/maxCall*100).toFixed(1)}%;background:${l.c}"></i></span><span class="val">${fmtN(l.calls)} · ${(l.calls/Math.max(1,S.calls)*100).toFixed(1)}%</span></div>`).join('')}</div></div>`
     +`<div class="pv"><h4><span class="ht">接口调用明细<span class="hint">API 接口 · 全量 ${S.api.length} 条 · 发布/调用状态与调用次数逐条可查</span></span><span class="go">管理 →</span></h4>
@@ -1364,16 +1409,26 @@ function renderOvSvc(){
   $$('#ovSvc .go').forEach(el=>el.onclick=()=>goManage(2));
   $$('#ovSvc tr[data-svc]').forEach(tr=>tr.onclick=()=>{const r=MOCK_SVC.find(x=>x.id===tr.dataset.svc);if(r)openSvcDrawer(r);});
 }
-/* R5 六库身份卡：3 指标 + 应建·已录小字 + 细进度条（家底佐证，不做覆盖率主数） */
+/* R5 六库身份卡（N4 r27 · 意见3 方案 A）：6 指标（本库值+占全区比）2×3 网格 + 目录贡献条；
+   清单态「应建 134 条」口径归档不再并列展示（R-01 重写），双口径不调平机制由源码聚合保证 */
 function renderOvCards(){
+  const A=AGG.acc,H=AGG.ach,S=AGG.svc;
+  const pc=(v,t)=>t?('占全区 '+(v/t*100).toFixed(1)+'%'):'占全区 0%';
   $('#ovCards').innerHTML=LIBS.map(l=>{
-    const a=AGG.acc.byLib[l.key]||{n:0,recs:0,fields:0},h=AGG.ach.byLib[l.key]||{n:0},s=AGG.svc.byLib[l.key]||{n:0};
-    const p=Math.min(100,(a.n/Math.max(1,l.should)*100)).toFixed(1);
+    const a=AGG.acc.byLib[l.key]||{n:0,recs:0,fields:0},h=AGG.ach.byLib[l.key]||{n:0,gfields:0,gvol:0},s=AGG.svc.byLib[l.key]||{n:0,calls:0,subs:0};
+    const share=(a.n/Math.max(1,A.n)*100).toFixed(1);
+    const items=[
+      ['接入数据量',fmtN(a.recs),'条',pc(a.recs,A.recs)],
+      ['治理后数据量',fmtN(h.gvol),'条',pc(h.gvol,H.gvol)],
+      ['接入目录数',a.n,'个',pc(a.n,A.n)],
+      ['治理字段数',fmtN(h.gfields),'项',pc(h.gfields,H.gfields)],
+      ['场景服务项',s.n,'项',pc(s.n,S.n)],
+      ['接口调用次数',fmtN(s.calls),'次',pc(s.calls,S.calls)]
+    ];
     return `<div class="lcard" style="--lc:${l.c}" data-lib="${l.key}">
-      <div class="lh">${tg('libtype',l.type)}<b>${l.name}</b></div>
-      <div class="m3"><div><b>${a.n}</b>接入目录</div><div><b>${fmtN(a.recs)}</b>接入记录</div><div><b>${h.n}</b>治理成果</div></div>
-      <div class="dual"><span>应建 ${l.should} · 已录 ${a.n}</span><span>场景服务 ${s.n}</span></div>
-      <div class="libbar"><i style="width:${p}%;background:${l.c}"></i></div>
+      <div class="lh">${tg('libtype',l.type)}<b>${l.name}</b><span class="lhshare">目录贡献 <b>${share}%</b></span></div>
+      <div class="m6">${items.map(([k,v,u,r])=>`<div><span class="t">${k}</span><span class="vi"><b>${v}</b><span class="u">${u}</span><span class="r">${r}</span></span></div>`).join('')}</div>
+      <div class="libbar"><i style="width:${share}%;background:${l.c}"></i></div>
     </div>`;
   }).join('');
   $$('#ovCards .lcard').forEach(el=>el.onclick=()=>goManage(0,el.dataset.lib));
@@ -1448,6 +1503,11 @@ function bindSearch(fkey,after){
   const inp=$('#mgBody .msearch');
   if(inp)inp.oninput=()=>{FT[fkey].q=inp.value;PGS[fkey]=0;after();};
 }
+/* N4 r27 · 意见5：重置筛选——清空该模块全部筛选条件与分页，恢复全量视图 */
+function bindReset(fkey){
+  const rb=$('#mgBody .mreset');
+  if(rb)rb.onclick=()=>{Object.keys(FT[fkey]).forEach(k=>FT[fkey][k]='');PGS[fkey]=0;renderManage();};
+}
 function pagerHTML(key,total){
   const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
   const cur=Math.min(PGS[key],pages-1);PGS[key]=cur;
@@ -1478,7 +1538,7 @@ function statCells(items){
 }
 function sumOf(rows,k){return rows.reduce((s,r)=>s+(Number(r[k])||0),0);}
 /* N4 r26 · 意见8：明细表空态行（筛选无结果时不渲染半空表格；真实零值 0 与未知「—」口径不变） */
-function emptyRow(cols,note){return `<tr class="emptytr"><td colspan="${cols}">${note||'当前筛选条件下暂无数据，可点击上方标签或搜索框调整筛选'}</td></tr>`;}
+function emptyRow(cols,note){return `<tr class="emptytr"><td colspan="${cols}">${note||'当前筛选条件下暂无数据，可点击上方标签调整筛选，或点击「重置筛选」恢复全部'}</td></tr>`;}
 
 /* ---- 模块一：数据接入 ---- */
 function renderAccM(){
@@ -1491,19 +1551,19 @@ function renderAccM(){
         <span class="mi"><b>${fmtN(A.recs)}</b><span>接入记录</span></span>
         <span class="mi"><b>${fmtG(A.gb)}</b><span>存储总量（GB）</span></span>
         <span class="mi"><b>${A.units.size}</b><span>供数单位</span></span>
-        <span class="mgright"><span>全量 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条 · 作废记录留痕不参与统计</span><button class="backbtn" id="btnFullQuery" style="cursor:pointer">查询全部已接入数据</button></span>
+        <span class="mgright"><span>全量 ${AGG.acc.n} 条 · 当前筛选 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条 · 作废记录留痕不参与统计</span><button class="backbtn" id="btnFullQuery" style="cursor:pointer">查询全部已接入数据</button></span>
       </div>
       <div class="chiprow">${chipsHTML([
         {label:'所属库',key:'lib',vals:LIBS.map(l=>[l.name,null])},
         {label:'共享属性',key:'share',vals:Object.keys(TAG_DEFS.share.map).map(v=>[v,null])},
         {label:'更新状态',key:'upd',vals:Object.keys(TAG_DEFS.upd.map).map(v=>[v,null])}
-      ],'acc')}<span class="clabel">搜索</span><input class="search msearch" style="width:180px;padding:4px 8px" placeholder="目录 / 编码 / 单位" value="${esc(FT.acc.q)}"></div>
+      ],'acc')}<span class="clabel">搜索</span><input type="search" class="search msearch" placeholder="目录 / 编码 / 单位" value="${esc(FT.acc.q)}"><button class="backbtn mreset" type="button">重置筛选</button></div>
       <div class="tblwrap"><h4>供数单位汇总</h4>
         <div class="tblscroll"><table class="dtable2"><thead><tr><th>责任主体</th><th style="text-align:right">目录数</th><th style="text-align:right">字段数</th><th style="text-align:right">记录数</th><th style="text-align:right">存储（GB）</th></tr></thead>
-        <tbody>${unitSummary(rows).map(u=>`<tr><td>${esc(u.unit)}</td><td class="num">${u.n}</td><td class="num">${fmtN(u.fields)}</td><td class="num">${fmtN(u.recs)}</td><td class="num">${fmtG(u.gb)}</td></tr>`).join('')}</tbody></table></div></div>
+        <tbody>${unitSummary(rows).map(u=>`<tr><td>${esc(u.unit)}</td><td class="num">${u.n}</td><td class="num">${fmtN(u.fields)}</td><td class="num">${fmtN(u.recs)}</td><td class="num">${fmtG(u.gb)}</td></tr>`).join('')||emptyRow(5)}</tbody></table></div></div>
       <div id="accTbl"></div>
     </div>`;
-  bindChips('acc');bindSearch('acc',renderAccRows);renderAccRows();
+  bindChips('acc');bindSearch('acc',renderAccRows);bindReset('acc');renderAccRows();
   $('#btnFullQuery').onclick=openFullQuery;
 }
 function unitSummary(rows){
@@ -1545,14 +1605,14 @@ function renderAchM(){
         <span class="mi"><b>${fmtN(sumOf(rows,'fixes'))}</b><span>修复问题</span></span>
         <span class="mi"><b>${fmtN(sumOf(rows,'gvol'))}</b><span>治理后数据量</span></span>
         <span class="mi"><b>${H.rate}%</b><span>平均完成率</span></span>
-        <span class="mgright">全量 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条</span>
+        <span class="mgright">全量 ${H.n} 条 · 当前筛选 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条</span>
       </div>
       <div class="chiprow">${chipsHTML([
         {label:'所属库',key:'lib',vals:LIBS.map(l=>[l.name,null])},
         {label:'成果类型',key:'atype',vals:Object.keys(TAG_DEFS.atype.map).map(v=>[v,TAG_DEFS.atype.map[v]])}
-      ],'ach')}<span class="clabel">搜索</span><input class="search msearch" style="width:180px;padding:4px 8px" placeholder="成果 / 编码 / 单位" value="${esc(FT.ach.q)}"></div>
+      ],'ach')}<span class="clabel">搜索</span><input type="search" class="search msearch" placeholder="成果 / 编码 / 单位" value="${esc(FT.ach.q)}"><button class="backbtn mreset" type="button">重置筛选</button></div>
       <div class="panels2x">
-        <div class="pv"><h4><span class="ht">成果类型分布<span class="hint">全量 21 项 · 含沉淀文档 7 项（文档类不计治理工作量）</span></span></h4>
+        <div class="pv"><h4><span class="ht">成果类型分布<span class="hint">全量 25 项 · 含沉淀文档 7 项（文档类不计治理工作量）</span></span></h4>
           <div class="stackbar">${types.map(t=>`<i style="width:${t.p}%;background:${t.c}" title="${esc(t.v)} ${t.n} 项"></i>`).join('')}</div>
           <div class="dist5">${types.map(t=>`<div class="legrow ${FT.ach.atype===t.v?'on':''}" data-ft="atype" data-v="${esc(t.v)}"><i class="sw" style="background:${t.c}"></i><span class="nm">${esc(t.v)}</span><span class="trk"><i style="width:${t.p}%;background:${t.c}"></i></span><span class="nv">${t.n} 项 · ${t.p}%</span></div>`).join('')}</div>
         </div>
@@ -1563,7 +1623,7 @@ function renderAchM(){
       </div>
       <div id="achTbl"></div>
     </div>`;
-  bindChips('ach');bindLegrows('ach');bindSearch('ach',renderAchRows);renderAchRows();
+  bindChips('ach');bindLegrows('ach');bindSearch('ach',renderAchRows);bindReset('ach');renderAchRows();
   $$('#mgBody .gcard[data-lib]').forEach(el=>el.onclick=()=>{FT.ach.lib=el.dataset.lib;PGS.ach=0;renderManage();});
 }
 function renderAchRows(){
@@ -1593,13 +1653,13 @@ function renderSvcM(){
         <span class="mi"><b>${S.n}</b><span>服务项</span></span>
         <span class="mi"><b>${S.subs}</b><span>订阅用户</span></span>
         <span class="mi"><b>${S.cur}</b><span>调用正常</span></span>
-        <span class="mgright">全量 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条</span>
+        <span class="mgright">全量 ${S.n} 条 · 当前筛选 ${rows.length} 条 · 每页 ${PAGE_SIZE} 条</span>
       </div>
       <div class="chiprow">${chipsHTML([
         {label:'所属库',key:'lib',vals:LIBS.map(l=>[l.name,null])},
         {label:'服务类型',key:'stype',vals:Object.keys(TAG_DEFS.stype.map).map(v=>[v,TAG_DEFS.stype.map[v]])},
         {label:'发布状态',key:'pub',vals:Object.keys(TAG_DEFS.pub.map).map(v=>[v,null])}
-      ],'svc')}<span class="clabel">搜索</span><input class="search msearch" style="width:180px;padding:4px 8px" placeholder="服务 / 编码 / 单位" value="${esc(FT.svc.q)}"></div>
+      ],'svc')}<span class="clabel">搜索</span><input type="search" class="search msearch" placeholder="服务 / 编码 / 单位" value="${esc(FT.svc.q)}"><button class="backbtn mreset" type="button">重置筛选</button></div>
       <div class="panels2x">
         <div class="pv"><h4><span class="ht">服务类型分布<span class="hint">场景类型：${sctypes.map(([v,n])=>`${esc(v)} ${n}`).join(' · ')}</span></span></h4>
           <div class="stackbar">${stypes.map(t=>`<i style="width:${t.p}%;background:${t.c}" title="${esc(t.v)} ${t.n} 项"></i>`).join('')}</div>
@@ -1614,10 +1674,10 @@ function renderSvcM(){
         <div id="svcTbl"></div>
         <div class="tblwrap apiwrap"><h4><span class="ht">接口调用明细<span class="hint">API 接口 · 全量 ${api.length} 条 · 发布/调用状态与调用次数逐条可查</span></span></h4>
           <div class="apiscroll"><table class="dtable2"><thead><tr><th>服务编码</th><th>接口名称</th><th>所属库</th><th>场景类型</th><th>发布状态</th><th>调用状态</th><th style="text-align:right">本周期调用次数</th><th style="text-align:right">订阅用户数</th><th>服务对象</th></tr></thead>
-          <tbody>${api.map(r=>`<tr data-id="${r.id}" style="cursor:pointer"><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${libCell(r.lib)}</td><td>${tg('sctype',r.sctype)}</td><td>${tg('pub',r.pub)}</td><td>${tg('call',r.call)}</td><td class="num">${fmtN(r.calls)}</td><td class="num">${fmtN(r.subs)}</td><td>${esc(r.target)}</td></tr>`).join('')}</tbody></table></div></div>
+          <tbody>${api.map(r=>`<tr data-id="${r.id}" style="cursor:pointer"><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${libCell(r.lib)}</td><td>${tg('sctype',r.sctype)}</td><td>${tg('pub',r.pub)}</td><td>${tg('call',r.call)}</td><td class="num">${fmtN(r.calls)}</td><td class="num">${fmtN(r.subs)}</td><td>${esc(r.target)}</td></tr>`).join('')||emptyRow(9)}</tbody></table></div></div>
       </div>
     </div>`;
-  bindChips('svc');bindLegrows('svc');bindSearch('svc',renderSvcRows);renderSvcRows();
+  bindChips('svc');bindLegrows('svc');bindSearch('svc',renderSvcRows);bindReset('svc');renderSvcRows();
   $$('#mgBody .gcard[data-lib]').forEach(el=>el.onclick=()=>{FT.svc.lib=el.dataset.lib;PGS.svc=0;renderManage();});
   $$('#mgBody .apiwrap tr[data-id]').forEach(tr=>tr.onclick=()=>{const r=MOCK_SVC.find(x=>x.id===tr.dataset.id);if(r)openSvcDrawer(r);});
 }
@@ -1760,7 +1820,7 @@ function impMapSheet(rows,def){
 }
 let impState=null;
 function openTplModal(){
-  openModal(`<h2>下载导入模板</h2><div class="msub">结果数据版导入模板 · build-2.9.0</div>
+  openModal(`<h2>下载导入模板</h2><div class="msub">结果数据版导入模板 · build-2.10.0</div>
     <div class="mbody">
       <div class="imp-tip" style="margin-bottom:14px">结果数据版模板 v2（三工作表，字段设计表形态）：<b>「数据接入」</b>（22 字段：公共头 8 字段【记录编号 / 责任主体 / 数据来源 / 统计口径 / 统计起始时间 / 统计截止时间 / 状态 / 备注】+ 数据目录名称 / 所属库 / 库类型 / 字段数（项）/ 接入数据量（条）/ 更新频率 / 更新时间点 / 数据时间范围 / 最后更新日期 / 更新状态 + 追加 4 字段行【存储总量（GB）/ 共享属性 / 数据分级（预留）/ 开放性】）、<b>「治理成果」</b>（19 字段：公共头 8 字段 + 所属库 / 库类型 / 成果类型 / 成果名称 / 结果表名称 / 治理字段数 / 治理数据量 / 问题数据量 / 治理完成率（%）/ 治理规则数 / 治理完成日期；成果类型枚举含 沉淀文档，该类成果每条计 1 份文档）、<b>「场景服务」</b>（20 字段：公共头 8 字段 + 场景名称 / 场景类型 / 服务接口名称 / 服务类型 / 累计调用次数 / 本期调用次数 / 累计订阅次数 / 调用单位 / 订阅单位 / 发布状态 / 调用状态 / 上线日期）。</div>
       <div class="imp-tip" style="margin-bottom:14px"><b>填报规则</b>：记录编号前缀 SJ- / ZL- / CJ-，全表唯一，已登记编号按填报值<b>更新</b>、新编号<b>新增</b>（更新定位）；状态 = 作废的记录<b>不参与统计</b>（仅留痕）；环比不设填报列，由统计周期两期记录差值推导；平台汇总指标一律由明细聚合生成（求和 / 去重 / 计数），汇总 = 分项之和由机制保证（C-09）。</div>
@@ -1770,7 +1830,7 @@ function openTplModal(){
 }
 function openImportModal(){
   impState=null;
-  openModal(`<h2>Excel 导入</h2><div class="msub">结果数据版导入 · 三工作表按列名匹配 · build-2.9.0</div>
+  openModal(`<h2>Excel 导入</h2><div class="msub">结果数据版导入 · 三工作表按列名匹配 · build-2.10.0</div>
     <div class="mbody">
       <div style="margin-bottom:12px"><a href="templates/导入模板-结果数据版.xlsx" download class="imp-tip">没有模板？先下载结果数据版模板 ↓</a></div>
       <label class="imp-file" style="display:block;margin-bottom:12px">
@@ -1909,7 +1969,6 @@ function setPage(id){
     [...cur.querySelectorAll('.panel,.kcard,.seg,.lcard,.pv')].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,12)));
     cur.querySelectorAll('[data-to]').forEach(el=>countUp(el,+el.dataset.to,+(el.dataset.dec||0)));
   }
-  $('#backBtn').style.display=id==='page-manage'?'inline-block':'none';
   const _tabs=$('#mgTabs');if(_tabs)_tabs.style.display=id==='page-manage'?'flex':'none';
   topMenu.style.display='none';impPanel.style.display='none';
   closeDrawer();
@@ -1919,8 +1978,7 @@ function goManage(mt,lib){
   if(lib!==undefined){Object.keys(FT).forEach(k=>FT[k].lib='');FT[mt===0?'acc':mt===1?'ach':'svc'].lib=lib;}
   setMT(mt||0);
 }
-$$('#mgTabs button').forEach(b=>b.onclick=()=>{stopTour();setMT(Number(b.dataset.mt));});
-$('#backBtn').onclick=()=>{stopTour();setPage('page-overview');};
+$$('#mgTabs button').forEach(b=>b.onclick=()=>{stopTour();if(b.dataset.mt==='home'){setPage('page-overview');}else{setMT(Number(b.dataset.mt));}});
 
 /* ================= tour ================= */
 const TOUR=['page-overview','page-manage'];
@@ -1967,7 +2025,7 @@ function startAutoRoll(){
 }
 function stopAutoRoll(){if(rollTimer){clearInterval(rollTimer);rollTimer=null;}}
 
-/* ================= init · build-2.9.0（hash 导航供 prototype-prd.html 对照页 iframe 联动；默认页=数据总览 page-overview） ================= */
+/* ================= init · build-2.10.0（hash 导航供 prototype-prd.html 对照页 iframe 联动；默认页=数据总览 page-overview） ================= */
 function pageFromHash(){
   const h=(location.hash||'').replace(/^#/,'');
   return (h && h.indexOf('page-')===0 && document.getElementById(h)) ? h : null;
