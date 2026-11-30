@@ -1918,7 +1918,7 @@ $('#fullBtn').onclick=()=>{
 /* ================= r24 意见7：展示不全的数据列表自动轮播（全局） =================
    仅滚动内容区（.apiscroll / .tblscroll / .apiwrap），分页区（.pager）不轮播（R-17 不变）；
    40ms/1px 匀速下滚，到底停留约 1.6s 再回顶；鼠标悬停暂停（逐容器 mouseenter/mouseleave，
-   随渲染动态新建容器时自动补绑，事件不冒泡故无误触发）；apiwrap 标题由 CSS sticky 固定 */
+   随渲染动态新建容器时自动补绑，事件不冒泡故无误触发）；apiwrap 标题置于滚动区外、仅内层表格轮播 */
 let rollTimer=null;
 function startAutoRoll(){
   if(rollTimer)return;
