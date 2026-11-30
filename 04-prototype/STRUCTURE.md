@@ -1,4 +1,4 @@
-# 04-prototype/ 结构说明（build-2.7.0，N4 r24 / PRD v2.2.0 · G41 十条意见修订版）
+# 04-prototype/ 结构说明（build-2.8.0，N4 r25 / PRD v2.2.0 · G42 界面优化修订版）
 
 > **N4 r22（2026-11-27）需求彻底重构（G37 五点意见）**：全新编号段 F-201–F-232（32 功能点）+ 业务规则 R-01–R-17（17 条）。历史设计废止项：TOP5 接口调用口径、库资源门户下钻、通用版模板、平台快照兜底。当前有效结构见下节「N4 r24 产物」；r22 / r23 产物表及以下全部章节均为**历史层**（仅作演进留痕，不再作为本版架构依据）。
 
@@ -6,12 +6,32 @@
 
 > **N4 r24（2026-11-30）G41 用户裁决 B · 10 条意见修订（build-2.7.0）**：① KPI 由 4 hero 升 5 hero——「接入数据量」与「治理后数据量」并列展示（MOCK_ACH 22 条补 `gvol` 字段，runAgg 聚合 `H.gvol` / `byLib.gvol`，合计 87,815,000；MAP_ACH 已有「治理数据量(条)→gvol」映射，模板 xlsx 零改动）；② 版本标识 `build-2.7.0` 由 `.buildtag{display:none}` 隐藏（DOM 保留供溯源）；③⑧ 治理成果的「沉淀文档」统计格全部替换为「治理后数据量」（总览 stat4x / qhi、管理页 mgtop / stat4x / 明细表「治理数据量」列 / 详情抽屉）；④ 解释性文字全部去除（qnote / 全部 ksub / ringnote / svchero .d）；⑤ 治理质量三项亮点改 `grid repeat(3,1fr)` 等高铺满；⑥ 服务成效左列删说明 + 健康环压缩 104→88px，stat3x 三块完整展示；⑦ 新增 `startAutoRoll()` 全局列表自动轮播（40ms/1px、到底停留 1.6s 回顶、hover 暂停、仅 `.apiscroll/.tblscroll/.apiwrap`，分页区不轮播 R-17 不变；表头 sticky 常驻、apiwrap 标题置于滚动区外）；⑨ 说明文字改 `h4 > .ht > .hint` 同行置于标题后（总览/管理页接口明细、服务类型分布「场景类型」）；⑩ 顶栏品牌块绝对居中。
 
-## N4 r24 产物（build-2.7.0，本节为当前真源）
+> **N4 r25（2026-11-30）G42 用户裁决 B · 领导视角界面优化（build-2.8.0）**：① 色彩体系归并为「蓝阶 + 橙阶 + 绿/红语义 + 中性灰」4 色相（`--blue4` #1E9FFF→#74A8FF，删除 `--purple/--teal`；成果/服务/场景类型标签由紫/青重映射至蓝/橙/灰；明细表「所属库」彩色标签改纯文本 + 库色点 `.libcell`；六库卡去除与名称重复的 lib 标签）；② KPI 层级强化（hero 26→28px / mini 21→17px）；③ 重复模块归并（总览 stat4x 与 hero 重复、治理亮点 qhi 与 KPI 重复、服务成效 svchero 大数与 hero 重复、管理页 stat4x/stat3x/svchero 与 mgtop 重复，全部删除；「产出结果表」并入六库排名标题 hint）；④ 三项达标改 `.qfill` 均布铺满；⑤ 健康环 88→110px 并以「调用正常率」为环心。r24 十条意见（5 hero / 版本隐藏 / gvol / 全局轮播 / 说明移标题后 / 顶栏居中）全部保持；模板 xlsx 零改动。
+
+## N4 r25 产物（build-2.8.0，本节为当前真源）
+
+| 文件 | r25 角色 |
+| --- | --- |
+| `index.html` | 活原型 **build-2.8.0**：见上 r25 优化；数据层 MOCK_* / runAgg / MAP_* / 模板 xlsx 零改动；CSS 色彩变量归并、`.qfill` / `.libcell` / hero-mini 字号 / ringx 110px；JS 新增 `libCell()` 并替换 6 处明细表所属库列；`verify-rules.js` 同步升级 36 条 |
+| `verify-rules.js` | **r25 全量修订**：R-09/12/23/25/26/28/29/32 锚点按新 DOM/源码更新，新增 **R-34–R-36** 三条优化验收断言；四渲染面 + 源码断言 + 模板结构断言；**当前 36/36 ALL PASS**（模板 TEMPLATE-OK：22/19/21） |
+| `_r25_patch.py` / `_r25_verify_sync.py` / `_r25_docs_sync.py` | r25 幂等补丁（29 步 + 21 断言）、校验规则同步、文档链同步脚本；配套截图 `_r25_ov.png` / `_r25_mg1.png` / `_r25_mg2.png` |
+| `templates/导入模板-结果数据版.xlsx` | **零改动**（v2.1 22/19/21 字段，C-09 / R-15 不变） |
+
+## N4 r25 验证记录（2026-11-30，build-2.8.0）
+
+- `node --check` 通过；`_r25_patch.py` 连跑两次全 skip + 21/21 断言 PASS（追加型步骤幂等）；`node verify-rules.js` → **R-01–R-36 全部 36/36 PASS**
+- 无头 Chrome 四渲染面 DOM：零 Uncaught / NaN / undefined；总览 7/7、mg0 3/3、mg1 3/3、mg2 4/4 关键标记齐全
+- 截图目检（总览 / 成果 / 服务三页）：5 hero + 6 mini 层级清晰、治理主区三栏铺满无留白、服务成效环化「调用正常率 83.3%」、明细表所属库列纯文本 + 色点、全站无紫/青残留、无溢出破版
+- 校验口径修正：R-12 的 87,815,000 静态文本随 stat4x 删除 → 改由管理页静态值 + 总览 data-to 双断言；R-36 管理页 DOM 含默认页总览 → 改用 `bodyOf()` 限界判断
+
+---
+
+## N4 r24 产物（build-2.7.0，历史层）
 
 | 文件 | r24 角色 |
 | --- | --- |
 | `index.html` | 活原型 **build-2.7.0**：见上 r24 十条意见；数据层 MOCK_ACC / MOCK_SVC / MAP_* / 模板 xlsx 零改动，仅 MOCK_ACH 补 `gvol` 字段与 runAgg 聚合扩展；CSS 新增 `.pv h4 .ht` / `.tblwrap h4 .ht` / `.topbar .brand` 居中 / `th` sticky / `.tblwrap.apiwrap .apiscroll`；JS 新增 `startAutoRoll()` / `stopAutoRoll()`，init 挂载；`verify-rules.js` 同步修订 |
-| `verify-rules.js` | **r24 全量修订**：R-01–R-23 锚点按新 DOM/源码更新（R-07/09/12/17/18 改 5 hero / 2.7.0 隐藏 / gvol 自洽 / startAutoRoll），新增 **R-24–R-33** 十条意见验收断言；四渲染面 + 源码断言 + 模板结构断言；**当前 33/33 ALL PASS**（模板 TEMPLATE-OK：22/19/21 字段，含「治理数据量(条)」） |
+| `verify-rules.js` | **r24 全量修订**：R-01–R-23 锚点按新 DOM/源码更新（R-07/09/12/17/18 改 5 hero / 2.7.0 隐藏 / gvol 自洽 / startAutoRoll），新增 **R-24–R-33** 十条意见验收断言；四渲染面 + 源码断言 + 模板结构断言；**r24 当时 33/33 ALL PASS（历史层）**（模板 TEMPLATE-OK：22/19/21 字段，含「治理数据量(条)」） |
 | `_r24_patch.py` | r24 幂等补丁脚本（34 步精确替换 + 13 项自校验）；配套截图 `_r24_shot_*.png` / `_r24_c_*.png` 与四渲染面 dump `_r24_ov.html` / `_r24_mg0~2.html` |
 | `templates/导入模板-结果数据版.xlsx` | **零改动**：v2.1 治理成果 19 字段中已含「治理数据量(条)」，`MAP_ACH` 映射天然对齐 `gvol`（C-09 / R-15 不变） |
 
