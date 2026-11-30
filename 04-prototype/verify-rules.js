@@ -205,11 +205,11 @@ const RULES = [
     doc: '总览与管理页两处「完整接口调用明细」→「接口调用明细」（hint 点明发布/调用状态与调用次数）；renderAccRows/AchRows/SvcRows/全量查询弹窗接入 emptyRow 空态（G43-6/8）；r27 增补 unitSummary emptyRow(5) 与接口明细 emptyRow(9)（G44-5）',
     test: () => ov.includes('<span class="ht">接口调用明细<span class="hint">API 接口 · 全量') && mg2.includes('<span class="ht">接口调用明细<span class="hint">API 接口 · 全量') && ov.includes('发布/调用状态与调用次数逐条可查') && mg2.includes('发布/调用状态与调用次数逐条可查') && src.includes('function emptyRow(') && src.includes("||emptyRow(11)") && src.includes("||emptyRow(10)") && src.includes("||emptyRow(13)") && !ov.includes('完整接口调用明细') && !mg2.includes('完整接口调用明细') },
 
-  /* ===== G44 用户裁决 B 的五条意见验收（R-43–R-46） ===== */
-  { id: 'R-43', name: '意见1 R2 11 卡统一 hero（渐变+3px 蓝顶边+单位行）',
+  /* ===== G44 五条意见验收（R-43–R-46，r28 断言已同步 G45 语义） ===== */
+  { id: 'R-43', name: '意见1/3 R2 9 卡统一 hero（渐变+3px 蓝顶边+单位行；r28 移除存储/供数）',
     doc: 'renderOvKpis 同构 hero 数组（const cards，krow 数字+单位行，data-dec 透传），全量应用 linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%) 与 border-top:3px solid var(--bblue)；r28 意见3 后 9 卡（移除 存储总量/供数单位，单位 条/项/个/次）（G44-1 · G45-3）',
     test: () => kHero(ov) === 9 && kMini(ov) === 0 && ov.includes('<span class="ku">条</span>') && ov.includes('<span class="ku">项</span>') && !ov.includes('<span class="ku">GB</span>') && !ov.includes('<span class="ku">家</span>') && src.includes('.kcard.hero,.kcard.mini{position:relative;background:linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%);border-top:3px solid var(--bblue)') && src.includes('const cards=[') },
-  { id: 'R-44', name: '意见2 R4 列宽对齐 R3 + gap 10px + 成效横排',
+  { id: 'R-44', name: '意见2 R4 前两列互换与 R3 整体宽度对齐（r28）+ gap 10px + 成效横排',
     doc: 'r28 意见2（G45-2）：R4 前两列互换 .72fr(服务成效)/1.02fr(六库服务贡献)，两列合计 1.74fr 与 R3 前两列整体宽度对齐（放弃逐格对齐）；R4-1 .svcrow 横排保持；hbar lbl 100px / val 138px；接口名称列 max-width:300px（G44-2 · G45-2）',
     test: () => src.includes('.ovsvc{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.02fr) minmax(0,1.26fr);gap:10px;min-height:0}') && (src.match(/grid-template-columns:minmax\(0,1\.74fr\) minmax\(0,1\.26fr\)/g) || []).length === 1 && src.includes('#ovSvc .svcrow{flex:1;display:flex;align-items:center;gap:20px;min-height:0}') && ov.includes('class="svcrow"') && src.includes('.ovsvc .hbar .lbl{width:100px}') && src.includes('.ovsvc .hbar .val{width:138px}') },
   { id: 'R-45', name: '意见1 R5 六库卡 A1 主副分层（G45-1）',
