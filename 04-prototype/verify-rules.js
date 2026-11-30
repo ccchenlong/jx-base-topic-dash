@@ -8,6 +8,7 @@
  *          + G40 裁决 B 的 6 条修改意见（R-18–R-23）+ G41 裁决 B 的 10 条修改意见（R-24–R-33）
  *          + G42 界面优化意见（R-34–R-36）+ G43 八条意见（R-37–R-42）+ G44 五条意见（R-43–R-46）
  *          + G45 五条意见（R-47–R-51：R1 9卡+接入分析 / R3 两栏 / R4 互换 / R5 主副分层 / mgTabs 按钮式）
+ *          + G46 两条意见（R-47 改写删接入分析面板 + R-52 R3 左栏补 目录分布/数据量分布）
  *          + G42 裁决 B 的界面优化意见（R-34–R-36：色彩统一 / KPI 层级 / 重复模块归并）
  * r25 优化：色彩体系统一为 4 色相（蓝阶/橙阶/绿红语义/中性灰，删除紫青）、hero 28px / mini 17px 层级强化、
  *   归并重复模块（stat4x / qhi / svchero / 管理页统计格删除，服务成效改正常率环，明细表所属库改文本+色点）、
@@ -96,7 +97,7 @@ const RULES = [
     test: () => !ov.includes('<span class="kt">供数单位</span>') && mg0.includes('供数单位汇总') && src.includes('units:new Set()') && UNITS.every(u => mg0.includes(u)) },
   { id: 'R-09', name: '版本标识隐藏 + 拉伸铺满',
     doc: '页面携带唯一版本号 build-2.10.0（界面隐藏，G41 意见2）且 1920×1080 宽高双向拉伸铺满视口（PRD v2.2.0 / R-09）',
-    test: () => src.includes('id="buildTag">build-2.11.0') && (src.match(/build-2\.11\.0/g) || []).length >= 6 && /\.buildtag\{[^}]*display:none/.test(src) && ov.includes('id="buildTag">build-2.11.0') && src.includes('scale(${sx},${sy})') },
+    test: () => src.includes('id="buildTag">build-2.12.0') && (src.match(/build-2\.12\.0/g) || []).length >= 6 && /\.buildtag\{[^}]*display:none/.test(src) && ov.includes('id="buildTag">build-2.12.0') && src.includes('scale(${sx},${sy})') },
   { id: 'R-10', name: '导入入口默认隐藏（三连击唤起）',
     doc: '导入入口不在界面常驻展示，默认隐藏，由三连击唤起（PRD v2.2.0 / R-10）',
     test: () => ov.includes('id="impPanel"') && !ov.includes('impPanel" style="display:flex') && !ov.includes('id="topMenu" style="display:flex') && src.includes('#impPanel{position:fixed') },
@@ -144,11 +145,11 @@ const RULES = [
 
   /* ===== G41 用户裁决 B 的 10 条修改意见验收（R-24–R-33） ===== */
   { id: 'R-24', name: '意见1 接入数据量与治理后数据量并列展示',
-    doc: 'KPI 由 4 hero 升级 5 hero：新增「治理后数据量」（MOCK_ACH 补 gvol 字段、runAgg 聚合 H.gvol / byLib.gvol），与「接入数据量」并列；CSS 网格改 5+6（G41-1）',
-    test: () => kHero(ov) === 9 && kMini(ov) === 0 && ov.includes('<span class="kt">接入数据量</span>') && ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="91925000"') && src.includes('.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(4,1fr) 330px') && src.includes('const H={n:ach.length,gfields:0,gvol:0') && src.includes('b.gvol+=Number(r.gvol)||0') },
+    doc: 'KPI 由 4 hero 升级 5 hero：新增「治理后数据量」（MOCK_ACH 补 gvol 字段、runAgg 聚合 H.gvol / byLib.gvol），与「接入数据量」并列；CSS 网格经 r28 5+4+分析面板、r29 恢复 5+4 满铺（G41-1 · r28 · r29）',
+    test: () => kHero(ov) === 9 && kMini(ov) === 0 && ov.includes('<span class="kt">接入数据量</span>') && ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="91925000"') && src.includes('.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(4,1fr);gap:10px') && src.includes('const H={n:ach.length,gfields:0,gvol:0') && src.includes('b.gvol+=Number(r.gvol)||0') },
   { id: 'R-25', name: '意见2 版本信息隐藏',
-    doc: '版本串统一升级 build-2.11.0（源码 6 处，r28），#buildTag 由 CSS display:none 隐藏（DOM 保留供溯源，界面不可见）（G41-2）',
-    test: () => (src.match(/build-2\.11\.0/g) || []).length === 6 && !src.includes('build-2.7.0') && !src.includes('build-2.8.0') && !src.includes('build-2.10.0') && /\.buildtag\{[^}]*display:none/.test(src) && src.includes('id="buildTag">build-2.11.0') },
+    doc: '版本串统一升级 build-2.12.0（源码 6 处，r28），#buildTag 由 CSS display:none 隐藏（DOM 保留供溯源，界面不可见）（G41-2）',
+    test: () => (src.match(/build-2\.12\.0/g) || []).length === 6 && !src.includes('build-2.7.0') && !src.includes('build-2.8.0') && !src.includes('build-2.10.0') && /\.buildtag\{[^}]*display:none/.test(src) && src.includes('id="buildTag">build-2.12.0') },
   { id: 'R-26', name: '意见3 总览去沉淀文档统计 + 治理后数据量唯一入口',
     doc: '统计格「沉淀文档」去除；r25 进一步删除与 hero 重复的 stat4x 统计格，治理后数据量由 5 hero 唯一承载（G41-3，r25 去重）',
     test: () => ov.includes('<span class="kt">治理后数据量</span>') && ov.includes('data-to="91925000"') && !ov.includes('<span>沉淀文档</span>') && !ov.includes('份规范文档') && !ov.includes('class="stat4x"') && kHero(ov) === 9 },
@@ -219,9 +220,9 @@ const RULES = [
     doc: '仅管理页：品牌块左置（#stage[data-page=manage] 条件覆盖）+ #mgTabs 居中四项菜单（数据总览 data-mt=home 返回首页 + 三模块）+ #backBtn 移除（HTML/JS 三处引用全清）；筛选修复 libMatch 双向兼容库 key/中文名（三处 flt 接入）；搜索框 .search.msearch 250px 胶囊放大镜聚焦光晕 type=search 原生清除 + 三处重置筛选按钮 + unitSummary emptyRow(5)/接口明细 emptyRow(9) 空态；r28 #mgTabs 改按钮式 Tab 见 R-51（G44-4/5 · G45-4）',
     test: () => src.includes('function libMatch(rlib,f)') && (src.match(/libMatch\(r\.lib,f\.lib\)/g) || []).length === 3 && src.includes('.search.msearch{width:250px;height:30px') && (src.match(/type="search" class="search msearch"/g) || []).length === 3 && (src.match(/class="backbtn mreset"/g) || []).length === 3 && src.includes("if(b.dataset.mt==='home'){setPage('page-overview');}") && src.includes('function bindReset(fkey)') && src.includes('||emptyRow(5)') && src.includes('||emptyRow(9)') && src.includes('全量 ${AGG.acc.n} 条 · 当前筛选 ${rows.length} 条') },
   /* ===== G45 用户裁决 B 的 5 条意见验收（R-47–R-51） ===== */
-  { id: 'R-47', name: '意见3 R1 KPI 9 卡 + 接入情况分析面板',
-    doc: 'R1 KPI 11→9 卡（移除 存储总量/供数单位，仅总览展示层，管理页 mgtop/供数单位汇总保留）；行尾新增 .kcard.hero.accpanel「接入情况分析」（共享属性/开放性/更新状态三组分布条，runAgg A.share/A.open/A.upd 零新增聚合）（G45-3）',
-    test: () => kHero(ov) === 9 && ov.includes('class="kcard hero accpanel"') && ov.includes('接入情况分析') && (ov.match(/class="aprow"/g) || []).length === 3 && ov.includes('共享属性') && ov.includes('开放性') && ov.includes('更新状态') && !ov.includes('<span class="kt">存储总量</span>') && !ov.includes('<span class="kt">供数单位</span>') && src.includes('repeat(4,1fr) 330px') && src.includes("row('共享属性',A.share,'share')") },
+  { id: 'R-47', name: '意见1 R1 KPI 9 卡满铺 + 删接入情况分析面板（G46-1）',
+    doc: 'r29 按 G46-1 删除 r28 新增的「接入情况分析」面板（accpanel），.ovkpi 去 330px 面板列、9 卡满铺不留空位；A.share/A.open/A.upd 聚合保留（管理页明细标签在用）；9 卡构成不变（G45-3 · G46-1）',
+    test: () => kHero(ov) === 9 && !ov.includes('accpanel') && !ov.includes('接入情况分析') && !src.includes('repeat(4,1fr) 330px') && src.includes('repeat(5,1.2fr) repeat(4,1fr);gap:10px') && !src.includes("row('共享属性',A.share,'share')") && !src.includes('#ovKpis .accpanel') && !ov.includes('<span class="kt">存储总量</span>') && !ov.includes('<span class="kt">供数单位</span>') },
   { id: 'R-48', name: '意见3 R3 删三项达标改两栏',
     doc: 'R3 删「治理质量 · 三项达标」中栏（qfill 不再渲染），改 谱系 1.74fr ｜ 六库治理贡献排名 1.26fr 两栏，上下分界线与 R4 前两列合计一致（G45-3）',
     test: () => !ov.includes('治理质量 · 三项达标') && !ov.includes('class="qfill"') && src.includes('.ovgov{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(0,1.26fr)') && ov.includes('四类成果构成') && ov.includes('六库治理贡献排名') && src.includes('const types=achCoreTypes(),rank=achRank();') },
@@ -234,12 +235,15 @@ const RULES = [
   { id: 'R-51', name: '意见4 mgTabs 按钮式 Tab（不用下划线）',
     doc: '#mgTabs 两处 CSS 块由胶囊（border:0/transparent/999px）改按钮式：1px 边框 + 8px 圆角 + 选中蓝底白字，对齐三连击弹窗 #topMenu 按钮样式；三连击弹窗内容不变（G45-4）',
     test: () => (src.match(/#mgTabs button\{border:1px solid var\(--bline\);background:#F6F9FE;border-radius:8px;padding:6px 16px/g) || []).length === 2 && !src.includes('border-radius:999px;padding:6px') && src.includes('#mgTabs button.on{background:var(--bblue);border-color:var(--bblue);color:#fff;font-weight:600}') && src.includes("topMenu.innerHTML='<button id=\"tmOv\" class=\"cur\">数据总览</button><button id=\"tmMg\">数据管理</button>'") },
+  { id: 'R-52', name: '意见2 R3 左栏补「接入数据目录分布」+「数据量分布」（G46-2）',
+    doc: 'R3 左栏谱系压缩（legrow 30→16px），底部 .acc2 两块并排：接入数据目录分布（六库目录数，6 行 .cbar）+ 数据量分布（按目录接入数据量降序，22 行 .cbar、作废剔除、.apiscroll 自动轮播）；数据来自 A.byLib 与 MOCK_ACC 明细现成聚合，零新增模板字段（G46-2）',
+    test: () => src.includes('#ovGov .acc2{') && ov.includes('接入数据目录分布') && ov.includes('数据量分布') && (ov.match(/class="cbar"/g) || []).length === 28 && ov.includes('22 条目录 · 六库') && ov.includes('按目录 · 合计 98,927,536 条') && ov.includes('人口基础信息') && src.includes("MOCK_ACC.filter(r=>r.st!=='作废')") && src.includes('const catLibs=LIBS.map(') },
 ];
 
 
 /* ---- 执行 ---- */
 let fails = 0;
-console.log('=== verify-rules.js · build-2.11.0（PRD v2.2.0 · N4 r28 · G45 五条意见）===');
+console.log('=== verify-rules.js · build-2.12.0（PRD v2.2.0 · N4 r29 · G46 两条意见）===');
 console.log('渲染面：总览 ov / 管理页 mg0 接入 / mg1 成果 / mg2 服务（' + path.basename(CHROME) + '）');
 console.log('模板断言：' + tplMsg);
 for (const r of RULES) {

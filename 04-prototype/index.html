@@ -667,7 +667,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 /* ---------- N4 工作流产物：顶栏版本标识 ---------- */
 .buildtag{display:none;font-size:10px;letter-spacing:.08em;color:#6B83FB;border:1px solid rgba(22,119,255,.28);background:rgba(22,119,255,.07);padding:2px 8px;border-radius:9px;font-family:Bahnschrift,Consolas,monospace;white-space:nowrap;align-self:center}
 
-/* ========== v2.2.0 新增样式（build-2.11.0 · N4 r23 界面重构）：统一标签体系 + 总览/管理页 ========== */
+/* ========== v2.2.0 新增样式（build-2.12.0 · N4 r23 界面重构）：统一标签体系 + 总览/管理页 ========== */
 :root{--bblue:#1677FF;--bdeep:#0B4FD6;--blight:#EDF3FE;--bline:#D9E6F8;--bg:#F7FAFF;
   --blue1:#1677FF;--blue2:#2E7CF6;--blue3:#5A8CFF;--blue4:#74A8FF;
   --org1:#FA8C16;--org2:#FFA940;--green:#52C41A;--amber:#FAAD14;--red:#F5222D;--slate:#86909C}
@@ -761,7 +761,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 #stage[data-page="overview"] .subnav{display:none}
 #stage[data-page="overview"] main{top:var(--top);height:calc(1080px - var(--top))}
 .ovwrap{height:950px;display:grid;gap:12px;grid-template-rows:46px 122px 310px 280px 144px}
-.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(4,1fr) 330px;gap:10px;min-height:0}
+.ovkpi{display:grid;grid-template-columns:repeat(5,1.2fr) repeat(4,1fr);gap:10px;min-height:0}
 .ovgov{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(0,1.26fr);gap:10px;min-height:0}
 .ovsvc{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.02fr) minmax(0,1.26fr);gap:10px;min-height:0}
 #page-overview .pv,#page-manage .pv{display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -906,9 +906,20 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 #page-overview .libbar{height:5px;margin-top:6px}
 /* 意见2/3：总览谱系 4 行铺满 + 贡献条增粗 */
 #ovGov .dist5{justify-content:space-evenly}
-#ovGov .dist5 .legrow{min-height:30px;font-size:13px}
+#ovGov .dist5 .legrow{min-height:16px;font-size:12px}
 #ovGov .dist5 .legrow .trk{width:120px;height:8px}
 #ovGov .dist5 .legrow .nv{width:112px;font-size:12px}
+/* N4 r29 · G46-2：R3 左栏底部两分布块（谱系压缩、留白消除） */
+#ovGov .acc2{flex:none;height:140px;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px dashed var(--bline);padding-top:8px;margin-top:4px;min-height:0}
+#ovGov .acc2 .apv{display:flex;flex-direction:column;min-width:0;min-height:0}
+#ovGov .acc2 .ah{flex:none;display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;color:var(--bdeep);margin-bottom:4px}
+#ovGov .acc2 .ah .hint{font-size:10px;font-weight:400;color:var(--slate)}
+#ovGov .acc2 .cscroll{flex:1;min-height:0;overflow:hidden;scrollbar-width:none}
+#ovGov .acc2 .cbar{display:flex;align-items:center;gap:6px;height:20px;font-size:11px;min-width:0}
+#ovGov .acc2 .cbar .nm{flex:none;width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bdeep)}
+#ovGov .acc2 .cbar .trk{flex:1;min-width:0;height:7px;border-radius:4px;background:#EEF3FA;overflow:hidden}
+#ovGov .acc2 .cbar .trk i{display:block;height:100%}
+#ovGov .acc2 .cbar .nv{flex:none;width:60px;font-size:10px;font-family:Bahnschrift,Consolas,monospace;color:var(--bdeep);text-align:right;font-variant-numeric:tabular-nums;overflow:hidden}
 #ovGov .libmatrix .trk{height:10px}
 /* 意见8：明细表空态行 */
 .mggrid .emptytr td,.tblwrap .emptytr td{text-align:center;color:var(--slate);padding:24px 0}
@@ -924,7 +935,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 /* 意见3：R5 六库卡 6 指标 2×3 网格 + 目录贡献占比（dual 双口径小字行废止，清单态口径归档 R-01） */
 .lcard .lh .lhshare{font-size:10px;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lcard .lh .lhshare b{font-size:11px;font-family:Bahnschrift,Consolas,monospace;color:var(--bblue);margin-left:2px}
-/* r28 意见1（A1 主副分层）：主指标大数字 + 副指标 3 列小字；意见3：接入情况分析面板 */
+/* r28 意见1（A1 主副分层）：主指标大数字 + 副指标 3 列小字 */
 .lcard .mmain{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .lcard .mmain .mt{font-size:10px;color:var(--dim);line-height:1.2}
 .lcard .mmain .mv{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
@@ -935,12 +946,6 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 .lcard .msub3>div{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .lcard .msub3 .t{font-size:10px;color:var(--dim);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lcard .msub3 .v{font-size:12px;font-family:Bahnschrift,Consolas,monospace;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-#ovKpis .accpanel{gap:6px}
-#ovKpis .accpanel .aprow{flex:1;min-height:0;display:flex;align-items:center;gap:8px}
-#ovKpis .accpanel .aprow .lbl{flex:none;width:56px;font-size:11px;color:var(--slate)}
-#ovKpis .accpanel .aprow .trk{flex:1;min-width:0;height:9px;border-radius:4px;background:#EEF3FA;overflow:hidden;display:flex}
-#ovKpis .accpanel .aprow .trk i{height:100%}
-#ovKpis .accpanel .aprow .val{flex:none;max-width:110px;font-size:11px;font-family:Bahnschrift,Consolas,monospace;color:var(--bdeep);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 /* 意见4：管理页品牌块左置 + #mgTabs 居中四项菜单（总览页 .topbar .brand 居中样式保留不变） */
 #stage[data-page="manage"] .topbar .brand{left:26px;transform:translateY(-50%)}
 /* 意见5：管理页搜索框增强（250px 胶囊 + 放大镜 + 聚焦光晕 + 原生清除）+ 重置筛选 */
@@ -998,7 +1003,7 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
       <button data-mt="2">场景服务</button>
     </div>
     <div class="meta">
-      <div class="buildtag" id="buildTag">build-2.11.0</div>
+      <div class="buildtag" id="buildTag">build-2.12.0</div>
       <div class="clock"><b id="clock">15:41:02</b><span id="today">2026.11.17 星期二</span></div>
       <button class="iconbtn" id="tourBtn" title="展陈巡播">▶</button>
       <button class="iconbtn" id="fullBtn" title="全屏">⛶</button>
@@ -1046,7 +1051,8 @@ main{position:absolute;left:0;top:var(--top);width:100%;height:calc(1080px - var
 </div></div>
 <script>
 /* =====================================================================
-   build-2.11.0（PRD v2.2.0 · N4 r28 · G45 优化）changelog（r25 及以前为历史层）：
+   build-2.12.0（PRD v2.2.0 · N4 r29 · G46 优化）changelog（r25 及以前为历史层）：
+   ◆ r29（G46 两条意见）：① R1 删除「接入情况分析」面板（r28 新增），KPI 恢复纯 9 卡满铺（.ovkpi 去 330px 面板列、accpanel CSS 清除；A.share/A.open/A.upd 聚合保留供管理页明细标签）；② R3 左栏消除留白——谱系区压缩（legrow 30→16px），底部新增两分布块并排：「接入数据目录分布」（六库目录数横向条）+「数据量分布」（按目录接入数据量降序、作废剔除、.apiscroll 自动轮播），数据来自 A.byLib 与 MOCK_ACC 明细现成聚合，零新增模板字段。
    ◆ r28（G45 五条意见）：① R1 KPI 11→9 卡（移除 存储总量/供数单位，仅总览展示层，管理页 mgtop 与明细表保留）+ 行尾新增「接入情况分析」面板（共享属性/开放性/更新状态三组分布条，runAgg A.share/A.open/A.upd 零新增聚合）；② R3 删「治理质量·三项达标」中栏，改 谱系 1.74fr ｜ 六库贡献 1.26fr 两栏；③ R4 前两列互换（.72fr 服务成效 / 1.02fr 六库服务贡献），两列合计 1.74fr 与 R3 整体宽度对齐、放弃逐格对齐；④ R5 方案 A1 主副分层——主指标 接入数据量（19px+占全区比）+ 副指标 3 项（接入目录数/治理后数据量/场景服务项）+ 目录贡献条，文字元素 24→9；⑤ 顶部菜单 #mgTabs 胶囊改按钮式 Tab（1px 边框 8px 圆角，选中蓝底，对齐三连击弹窗按钮样式；三连击弹窗 #topMenu 不变）。模板 xlsx 零新增字段（E1 仅修复缺陷 + 设计说明文档）；MOCK/聚合零改动。
    ◆ r27（G44 五条意见）：① R2 11 卡统一 hero——渐变底 linear-gradient(160deg,#F2F8FF 0%,#FFFFFF 62%) + 3px 蓝顶边全量应用，11 卡同构（标题行+数字+单位行），mini 补单位（个/项/GB/家/项/项）；② R4 与 R3 列宽对齐（.ovsvc 改 1.02/.72/1.26fr）+ 两区 gap 12→10px，服务成效改 .svcrow 横排（环+stat3x 纵列三行）；③ R5 方案 A——六库卡删「应建·已录」，改 6 指标（接入数据量/治理后数据量/接入目录数/治理字段数/场景服务项/接口调用次数）2×3 网格、每项含「占全区」比，libbar 分母改全区接入目录数（R-01 清单态口径归档）；④ 管理页顶栏菜单化（仅管理页生效，总览页品牌保持居中）：品牌块左置、#mgTabs 居中扩为四项（新增「数据总览」返回首页）、移除「返回数据总览」按钮；⑤ 筛选值域修复（libMatch 双向兼容库 key/中文名，修复点「所属库」chip 即 0 行的缺陷）+ 搜索框增强（250px 胶囊放大镜+聚焦光晕）+ 重置筛选按钮 + 供数单位汇总/接口明细空态；MOCK 扩充：ACC+6（SJ-2026-019~024 六库各 1）/ ACH+4（ZL-2026-023~026 四类各 1）/ SVC+4（CJ-2026-017~020 避开 API 接口保明细 10 条），A.recs=98,927,536 / H.gvol=91,925,000 / S.calls=6,766,960。
    ◆ r26（G43 八条意见）：① R2 KPI 11 卡统一外框——去 hero 渐变与 3px 蓝顶边、归白底基线，仅数字字号层级差异化（hero 28px / mini 17px，D1 依据：一级结论数 vs 二级佐证数）；② 总览谱系删「沉淀文档」投影（achCoreTypes 按剩余 14 项重算占比，管理页 5 类全量台账保留可查——更正 r24 ③⑧「全部去除」表述），标题改「四类成果构成」；③ R3-2 三项达标保留（总览唯一质量类指标）并压缩列宽让渡给 R3-3；④ R3-3 新增「治理后数据量(条)」列（六库合计 87,815,000 与 hero/mgtop 三处一致）；⑤ 行高重划 46/122/310/280/144（总高守恒 950px，治理:服务 1.64:1→1.11:1）；⑥ 「完整接口调用明细」改「接口调用明细」（总览+管理页两处，hint 点明发布/调用状态与调用次数）；⑦ 管理页 subnav 撤销——Tab 胶囊悬浮于顶栏左侧、返回按钮移入右上 meta，main 上移 48px（mggrid 902→950px，明细首屏多显约 1.6 行）；⑧ 明细表空态行 + 成果类型分布口径 hint（真实零值 0 与未知「—」口径不变）。
@@ -1356,8 +1362,8 @@ function renderOvLead(){
 /* R2 KPI：5 hero 大数 + 6 mini 次级（r24 意见1：接入数据量与治理后数据量并列展示；意见4：去解释性小字） */
 function renderOvKpis(){
   const A=AGG.acc,H=AGG.ach,S=AGG.svc;
-  /* N4 r28 · 意见3：R1 KPI 11→9 卡（移除 存储总量/供数单位——仅总览展示层，管理页 mgtop 与明细表保留）；
-     行尾新增「接入情况分析」面板：共享属性/开放性/更新状态三组分布条（runAgg A.share/A.open/A.upd 已有聚合，零新增字段） */
+  /* N4 r29 · G46-1：R1 删除「接入情况分析」面板（r28 新增），KPI 恢复纯 9 卡满铺（.ovkpi 去 330px 面板列）；
+     A.share/A.open/A.upd 聚合保留（管理页明细标签仍在用）；接入分布可视化随 G46-2 移至 R3 左栏 */
   const cards=[
     [A.recs,'接入数据量','条',0],
     [H.gvol,'治理后数据量','条',0],
@@ -1369,26 +1375,30 @@ function renderOvKpis(){
     [H.gfields,'治理字段','项',0],
     [S.n,'场景服务','项',0]
   ];
-  const row=(lab,obj,tag)=>{
-    const ks=Object.keys(TAG_DEFS[tag].map).filter(k=>obj[k]);
-    const tot=ks.reduce((s,k)=>s+obj[k],0)||1;
-    return `<div class="aprow"><span class="lbl">${lab}</span><span class="trk">${ks.map(k=>`<i style="width:${(obj[k]/tot*100).toFixed(1)}%;background:${TAG_DEFS[tag].map[k]}" title="${esc(k)} ${obj[k]}"></i>`).join('')}</span><span class="val">${ks.length?ks.map(k=>obj[k]).join('/'):'—'}</span></div>`;
-  };
   $('#ovKpis').innerHTML=
-    cards.map(([v,l,u,dec])=>`<div class="kcard hero"><span class="kt">${l}</span><span class="krow"><b data-to="${v}" data-dec="${dec}">0</b><span class="ku">${u}</span></span></div>`).join('')
-    +`<div class="kcard hero accpanel"><span class="kt">接入情况分析</span>`
-    +row('共享属性',A.share,'share')+row('开放性',A.open,'open')+row('更新状态',A.upd,'upd')
-    +`</div>`;
+    cards.map(([v,l,u,dec])=>`<div class="kcard hero"><span class="kt">${l}</span><span class="krow"><b data-to="${v}" data-dec="${dec}">0</b><span class="ku">${u}</span></span></div>`).join('');
 }
 /* R3 治理成效主区（r28 意见3）：成果谱系 ｜ 六库治理贡献排名 两栏（1.74fr/1.26fr），三项达标移除 */
 function renderOvGov(){
-  const H=AGG.ach;
+  const H=AGG.ach,A=AGG.acc;
+  /* N4 r29 · G46-2：R3 左栏补「接入数据目录分布」（六库目录数）+「数据量分布」（按目录接入数据量，作废剔除、降序） */
   const types=achCoreTypes(),rank=achRank();
   const maxFix=Math.max(1,...rank.map(r=>r.fixes));
+  const catLibs=LIBS.map(l=>({key:l.key,name:l.name,c:l.c,n:(A.byLib[l.key]||{n:0}).n}));
+  const maxCatN=Math.max(1,...catLibs.map(l=>l.n));
+  const catRecs=MOCK_ACC.filter(r=>r.st!=='作废').slice().sort((a,b)=>b.recs-a.recs);
+  const maxCatR=Math.max(1,...catRecs.map(r=>r.recs));
+  const libColor=k=>{const f=LIBS.find(l=>l.key===k);return f?f.c:'#1677FF'};
   $('#ovGov').innerHTML=
     `<div class="pv"><h4><span class="ht">治理成果谱系 · 四类成果构成<span class="hint">18 项 · 全量成果 25 项（沉淀文档另计）</span></span><span class="go">查看全部 →</span></h4>
       <div class="stackbar">${types.map(t=>`<i style="width:${t.p}%;background:${t.c}" title="${esc(t.v)} ${t.n} 项"></i>`).join('')}</div>
       <div class="dist5">${types.map(t=>`<div class="legrow" data-atype="${esc(t.v)}"><i class="sw" style="background:${t.c}"></i><span class="nm">${esc(t.v)}</span><span class="trk"><i style="width:${t.p}%;background:${t.c}"></i></span><span class="nv">${t.n} 项 · ${t.p}%</span></div>`).join('')}</div>
+      <div class="acc2">
+        <div class="apv"><div class="ah">接入数据目录分布<span class="hint">${A.n} 条目录 · 六库</span></div>
+          <div class="cscroll">${catLibs.map(l=>`<div class="cbar" data-lib="${l.key}"><span class="nm">${esc(l.name)}</span><span class="trk"><i style="width:${(l.n/maxCatN*100).toFixed(1)}%;background:${l.c}"></i></span><span class="nv">${l.n} 条</span></div>`).join('')}</div></div>
+        <div class="apv"><div class="ah">数据量分布<span class="hint">按目录 · 合计 ${fmtN(A.recs)} 条</span></div>
+          <div class="apiscroll cscroll">${catRecs.map(r=>`<div class="cbar" data-lib="${r.lib}"><span class="nm" title="${esc(r.name)}">${esc(r.name)}</span><span class="trk"><i style="width:${(r.recs/maxCatR*100).toFixed(1)}%;background:${libColor(r.lib)}"></i></span><span class="nv">${fmtN(r.recs)}</span></div>`).join('')}</div></div>
+      </div>
       </div>`
     +`<div class="pv"><h4><span class="ht">六库治理贡献排名<span class="hint">产出结果表 ${H.tables} 张 · 治理后数据量合计 ${fmtN(H.gvol)} 条</span></span><span class="go">查看明细 →</span></h4>
       <table class="libmatrix"><colgroup><col style="width:21%"><col style="width:21%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:18%"></colgroup><thead><tr><th>库</th><th style="text-align:right">治理后数据量(条)</th><th style="text-align:right">成果项</th><th style="text-align:right">治理字段</th><th style="text-align:right">修复问题</th><th>贡献</th></tr></thead>
@@ -1829,7 +1839,7 @@ function impMapSheet(rows,def){
 }
 let impState=null;
 function openTplModal(){
-  openModal(`<h2>下载导入模板</h2><div class="msub">结果数据版导入模板 · build-2.11.0</div>
+  openModal(`<h2>下载导入模板</h2><div class="msub">结果数据版导入模板 · build-2.12.0</div>
     <div class="mbody">
       <div class="imp-tip" style="margin-bottom:14px">结果数据版模板 v2（三工作表，字段设计表形态）：<b>「数据接入」</b>（22 字段：公共头 8 字段【记录编号 / 责任主体 / 数据来源 / 统计口径 / 统计起始时间 / 统计截止时间 / 状态 / 备注】+ 数据目录名称 / 所属库 / 库类型 / 字段数（项）/ 接入数据量（条）/ 更新频率 / 更新时间点 / 数据时间范围 / 最后更新日期 / 更新状态 + 追加 4 字段行【存储总量（GB）/ 共享属性 / 数据分级（预留）/ 开放性】）、<b>「治理成果」</b>（19 字段：公共头 8 字段 + 所属库 / 库类型 / 成果类型 / 成果名称 / 结果表名称 / 治理字段数 / 治理数据量 / 问题数据量 / 治理完成率（%）/ 治理规则数 / 治理完成日期；成果类型枚举含 沉淀文档，该类成果每条计 1 份文档）、<b>「场景服务」</b>（20 字段：公共头 8 字段 + 场景名称 / 场景类型 / 服务接口名称 / 服务类型 / 累计调用次数 / 本期调用次数 / 累计订阅次数 / 调用单位 / 订阅单位 / 发布状态 / 调用状态 / 上线日期）。</div>
       <div class="imp-tip" style="margin-bottom:14px"><b>填报规则</b>：记录编号前缀 SJ- / ZL- / CJ-，全表唯一，已登记编号按填报值<b>更新</b>、新编号<b>新增</b>（更新定位）；状态 = 作废的记录<b>不参与统计</b>（仅留痕）；环比不设填报列，由统计周期两期记录差值推导；平台汇总指标一律由明细聚合生成（求和 / 去重 / 计数），汇总 = 分项之和由机制保证（C-09）。</div>
@@ -1839,7 +1849,7 @@ function openTplModal(){
 }
 function openImportModal(){
   impState=null;
-  openModal(`<h2>Excel 导入</h2><div class="msub">结果数据版导入 · 三工作表按列名匹配 · build-2.11.0</div>
+  openModal(`<h2>Excel 导入</h2><div class="msub">结果数据版导入 · 三工作表按列名匹配 · build-2.12.0</div>
     <div class="mbody">
       <div style="margin-bottom:12px"><a href="templates/导入模板-结果数据版.xlsx" download class="imp-tip">没有模板？先下载结果数据版模板 ↓</a></div>
       <label class="imp-file" style="display:block;margin-bottom:12px">
@@ -2034,7 +2044,7 @@ function startAutoRoll(){
 }
 function stopAutoRoll(){if(rollTimer){clearInterval(rollTimer);rollTimer=null;}}
 
-/* ================= init · build-2.11.0（hash 导航供 prototype-prd.html 对照页 iframe 联动；默认页=数据总览 page-overview） ================= */
+/* ================= init · build-2.12.0（hash 导航供 prototype-prd.html 对照页 iframe 联动；默认页=数据总览 page-overview） ================= */
 function pageFromHash(){
   const h=(location.hash||'').replace(/^#/,'');
   return (h && h.indexOf('page-')===0 && document.getElementById(h)) ? h : null;
