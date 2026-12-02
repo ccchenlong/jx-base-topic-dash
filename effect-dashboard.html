@@ -12,12 +12,12 @@
   · 内容口径仍按需求文档：顶部六项核心指标（切页不变）＋四页签（总览/数据接入/治理入库/场景服务）
   · 总览：六库 3×2 大卡，每库独立展示「治理后入库量（治理成果）＋支撑应用场景（服务场景）」，不作库间对比
     ＋卡内 2 组业务 Tab（供数单位·接入目录／目标表·服务场景），每组一张单列清单，每行把两类数据配对展示
-  · 数据接入：左 4 指标卡｜中该库「全部」供数单位接入量统计（不排行、不截断）｜右该库全量接入目录清单（8 列·条数与左栏 KPI 一致）
-  · 治理入库：左 4 指标卡｜中目标表清单（超24小时行末标红，点击下钻字段清单）｜右字段类型分布环图＋空值较多字段 TOP5
-  · 场景服务：左 4 指标卡｜中该库「全部」应用场景调用量统计｜右典型场景清单
+  · 数据接入：左 4 指标卡（字段数取自本库目录）+ 更新状态补充面板｜中该库「全部」供数单位接入量统计｜右该库全量接入目录清单
+  · 治理入库：左 4 指标卡 + 质量规则概览｜中目标表清单｜右治理质量分析（规则类型分布环图＋各目标表规则数，取自 Excel「规则汇总」sheet 100 条规则）
+  · 场景服务：左 4 指标卡 + 服务供给结构｜中双指标条（共享接口/调用部门）＋全部应用场景调用量统计｜右典型场景清单（逐行给出接口数与部门数，合计与左栏 KPI 一致）
   · 子页仅按单库查看（不含「全省合计」），全省总量只在总览顶部 KPI 行呈现
   · 指标与数值：取自需求文档表 1~7 示例值，格式遵循表 8（万条/张/个/万次，「降至」连接，禁用百分比与质量得分，24小时制无秒）
-  · 交互：页签切换＋自动轮播 30 秒/页签＋悬停口径提示＋六库卡片点击弹简要信息窗口（不设二级页面）
+  · 交互：顶部常驻四页签（系统名称居左）＋自动轮播 30 秒/页签＋悬停口径提示＋六库卡片点击弹简要信息窗口（不设二级页面）
     ＋更新预警标注点击查看文字说明（不跳转，仅超期未推送/超 24 小时未更新两类）＋手动刷新＋全屏
   · 数据为文档示例口径，实际由省一体化政务大数据平台后台按周期取数
 -->
@@ -50,15 +50,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 
 /* ---------- 顶部标题栏 ---------- */
-.topbar{flex:none;height:82px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:40;padding:0 6px}
-.tb-left{width:340px;display:flex;align-items:center;gap:10px}
-.tb-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+.topbar{flex:none;height:88px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:40;padding:0 6px;gap:18px}
+.tb-left{flex:1.25;min-width:0;display:flex;align-items:center;gap:12px}
 .shield{width:48px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;
   background:linear-gradient(155deg,#3C8BFA,#1452C4);clip-path:polygon(50% 0,94% 23%,94% 74%,50% 100%,6% 74%,6% 23%);
   filter:drop-shadow(0 4px 8px rgba(20,82,196,.32))}
-.tb-title h1{font-size:30px;font-weight:700;letter-spacing:.10em;color:var(--navy);white-space:nowrap;text-shadow:0 1px 0 #fff}
-.tb-title .en{font-size:10px;letter-spacing:.24em;color:#8AA6CB;margin-top:5px;text-align:center}
-.tb-right{width:340px;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.tb-title h1{font-size:27px;font-weight:700;letter-spacing:.10em;color:var(--navy);white-space:nowrap;text-shadow:0 1px 0 #fff}
+.tb-title .en{font-size:10px;letter-spacing:.20em;color:#8AA6CB;margin-top:5px;text-align:left}
+.tb-right{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .clock{text-align:right;margin-right:2px}
 .clock b{display:block;font-size:28px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--navy);line-height:1.08;letter-spacing:.03em}
 .clock span{font-size:12.5px;color:var(--muted)}
@@ -98,14 +97,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .libbar button:hover{border-color:var(--blue);color:var(--blue);background:rgba(43,123,246,.06)}
 .libbar button.on{background:linear-gradient(135deg,#1E6FE8,#4A9BFF);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 3px 10px rgba(30,111,232,.22)}
 .libbar .lbhint{margin-left:auto;font-size:13px;color:var(--dim);white-space:nowrap}
-/* ---------- 三连击空白处唤出的页面菜单（参考 R-14 处理方式） ---------- */
-.topmenu{position:absolute;top:100px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;z-index:900;
-  padding:9px 14px;border:1px solid #BBD6FF;border-radius:10px;background:rgba(255,255,255,.97);
-  box-shadow:0 10px 30px rgba(22,119,255,.22);white-space:nowrap}
-.topmenu.show{display:flex}
-.topmenu button{border:1px solid var(--line2);background:#F6F9FE;border-radius:7px;padding:7px 18px;font-size:14px;color:var(--deep)}
+/* ---------- 顶部常驻页签（系统名称在左，四个菜单居中常驻） ---------- */
+.topmenu{flex:none;display:flex;align-items:center;gap:8px;z-index:40;padding:6px 8px;
+  border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.80);
+  box-shadow:0 3px 12px rgba(18,58,107,.09);white-space:nowrap}
+.topmenu button{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 22px;font-size:15px;font-weight:600;color:var(--deep);transition:.18s}
 .topmenu button:hover{border-color:var(--blue);color:var(--blue)}
-.topmenu button.cur{background:linear-gradient(135deg,#1E6FE8,#4A9BFF);color:#fff;border-color:transparent;font-weight:600}
+.topmenu button.cur{background:linear-gradient(135deg,#1E6FE8,#4A9BFF);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 3px 12px rgba(30,111,232,.25)}
 
 /* ---------- 主区 ---------- */
 .main{flex:1;display:flex;min-height:0;padding:0}
@@ -118,6 +116,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .pt::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
 .pt .tag{margin-left:auto;font-size:13.5px;color:var(--muted);font-weight:400;border:1px solid var(--line);
   background:var(--card2);padding:3px 10px;border-radius:4px;white-space:nowrap}
+#page-tbl .pt{white-space:nowrap}
 .chart{flex:1;min-height:0}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 8px;border-radius:3px;border:1px solid;letter-spacing:.04em;white-space:nowrap}
 .badge.ok{color:#00873B;border-color:rgba(0,169,74,.38);background:rgba(0,169,74,.09)}
@@ -187,10 +186,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .alr{position:absolute;right:12px;top:9px;width:11px;height:11px;border-radius:50%;cursor:pointer;z-index:6}
 .alr.red{background:var(--bad);box-shadow:0 0 7px rgba(229,72,63,.7)}
 
-/* ---------- 指标卡列（接入/入库/服务页左栏） ---------- */
-.kcol{width:300px;flex:none;gap:12px}
-.kc{flex:1;position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF,#F8FBFF);border-radius:9px;
-  padding:12px 20px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;cursor:default;transition:.2s;box-shadow:0 3px 12px rgba(18,58,107,.06)}
+/* ---------- 指标卡列（接入/入库/服务页左栏）：紧凑卡片 + 真实数据补充面板 ---------- */
+.kcol{width:268px;flex:none;gap:9px}
+.kc{flex:none;min-height:108px;position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF,#F8FBFF);border-radius:9px;
+  padding:13px 18px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;cursor:default;transition:.2s;box-shadow:0 3px 12px rgba(18,58,107,.06)}
 .kc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
 .kc::after{content:"";position:absolute;right:-20px;top:-20px;width:64px;height:64px;border:1px solid rgba(43,123,246,.12);border-radius:50%}
 .kc:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(30,111,232,.13)}
@@ -198,6 +197,29 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .kc .kv small{font-size:15px;font-weight:400;color:var(--muted);margin-left:4px;font-family:"Microsoft YaHei",sans-serif}
 .kc .kl{font-size:16px;color:var(--deep);margin-top:5px;font-weight:600}
 .kc .ks{font-size:13.5px;color:var(--muted);margin-top:2px}
+/* 左栏底部补充面板：用本库真实派生数据填充，避免大片留白 */
+.kcf{flex:1;min-height:0;position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF,#F5F9FF);
+  border-radius:9px;padding:11px 14px;display:flex;flex-direction:column;gap:5px;overflow:hidden;box-shadow:0 3px 12px rgba(18,58,107,.06)}
+.kcf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
+.kft{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:1px}
+.kft::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
+.kfrow{display:flex;align-items:baseline;justify-content:space-between;font-size:12.8px;color:var(--muted)}
+.kfrow b{font-size:16px;color:var(--num);font-family:Bahnschrift,"DIN Alternate",monospace}
+.kfrow b.bad{color:var(--bad)}
+.kfbar{height:6px;border-radius:4px;background:var(--line3);overflow:hidden;margin-top:-2px}
+.kfbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#1E6FE8,#4A9BFF)}
+.kfbar i.red{background:linear-gradient(90deg,#E5483F,#F08C1A)}
+.kfs{font-size:11.8px;color:var(--muted);line-height:1.55}
+.kfs b{color:var(--deep);font-family:Bahnschrift,monospace}
+.kfline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.kfline span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kfline b{color:var(--deep);font-family:Bahnschrift,monospace;white-space:nowrap}
+/* 场景服务页：中间栏顶部双指标条（共享接口 / 调用部门） */
+.svcstat{flex:none;display:flex;gap:12px;padding:10px 18px 2px}
+.svcstat>div{flex:1;display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:7px;background:var(--card2);padding:8px 14px}
+.svcstat span{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.svcstat b{margin-left:auto;font-size:24px;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--num)}
+.svcstat small{font-size:12.5px;color:var(--muted)}
 
 /* ---------- 清单表 ---------- */
 .tblwrap{flex:1;min-height:0;overflow:auto;padding:0 6px 8px}
@@ -265,19 +287,23 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
 <!-- ============ 顶部标题栏（全屏固定） ============ -->
 <div class="topbar">
   <div class="tb-left">
-    <select class="btn-lite" id="sel-period" title="时间周期选择，切换后由后台按周期取数">
-      <option>本周</option><option selected>本月</option><option>本季度</option><option>本年</option><option>累计</option>
-    </select>
-    <button class="btn-lite" id="btn-refresh" title="按后台配置周期自动刷新，默认每 10 分钟一次"><i class="fa-solid fa-rotate"></i> 刷新</button>
-  </div>
-  <div class="tb-center">
     <div class="shield"><i class="fa-solid fa-layer-group"></i></div>
     <div class="tb-title">
       <h1>江西省基础库 · 专题库数据治理成效展示</h1>
       <div class="en">JIANGXI PROVINCE BASIC &amp; THEMATIC DATABASE · DATA GOVERNANCE EFFECTIVENESS DISPLAY</div>
     </div>
   </div>
+  <div class="topmenu" id="topMenu">
+    <button data-p="ov" class="cur">总 览</button>
+    <button data-p="acc">数据接入</button>
+    <button data-p="tbl">治理入库</button>
+    <button data-p="svc">场景服务</button>
+  </div>
   <div class="tb-right">
+    <select class="btn-lite" id="sel-period" title="时间周期选择，切换后由后台按周期取数">
+      <option>本周</option><option selected>本月</option><option>本季度</option><option>本年</option><option>累计</option>
+    </select>
+    <button class="btn-lite" id="btn-refresh" title="按后台配置周期自动刷新，默认每 10 分钟一次"><i class="fa-solid fa-rotate"></i> 刷新</button>
     <div class="clock"><b id="clock">19:17:00</b><span id="cdate">2026/12/01 星期二</span></div>
     <button class="circ" id="btn-play" title="自动轮播（30 秒/页签）"><i class="fa-solid fa-play"></i></button>
     <button class="circ ghost" id="btn-full" title="全屏展示"><i class="fa-solid fa-expand"></i></button>
@@ -293,14 +319,6 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
 
 <!-- ============ KPI 白卡行（切页不变） ============ -->
 <div class="kpis" id="kpis"></div>
-
-<!-- ============ 页面菜单：2 秒内连击空白区 3 次唤出，再连击 3 次收起 ============ -->
-<div class="topmenu" id="topMenu">
-  <button data-p="ov" class="cur">总 览</button>
-  <button data-p="acc">数据接入</button>
-  <button data-p="tbl">治理入库</button>
-  <button data-p="svc">场景服务</button>
-</div>
 
 <!-- ============ 六库切换（总览页隐藏） ============ -->
 <div class="libbar" id="libBar" style="display:none">
@@ -340,12 +358,12 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
     </div>
     <div class="col" style="width:480px;flex:none">
       <div class="panel" style="flex:1.05">
-        <div class="pt">字段类型分布<span class="tag" id="tblFtTag">六库目标表字段合计 874 个</span></div>
-        <div class="chart" id="ch-ftype"></div>
+        <div class="pt">治理质量分析 · 规则类型分布<span class="tag" id="qTypeTag">100 条规则 · 4 类</span></div>
+        <div class="chart" id="ch-qtype"></div>
       </div>
       <div class="panel" style="flex:1">
-        <div class="pt">空值记录较多的字段<span class="tag" id="tblNullTag">TOP 5 · 单位：万条</span></div>
-        <div class="chart" id="ch-null"></div>
+        <div class="pt">治理质量分析 · 各目标表规则数<span class="tag" id="qTableTag">10 张表 · 单位：条</span></div>
+        <div class="chart" id="ch-qtable"></div>
       </div>
     </div>
   </div>
@@ -354,12 +372,16 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
   <div class="ov" id="page-svc" style="flex:1;display:none">
     <div class="col kcol" id="svcKpis"></div>
     <div class="panel" style="flex:1;min-width:0">
-      <div class="pt">应用场景调用量统计<span class="tag" id="svcMidTag">全部应用场景 · 点击柱条联动右侧</span></div>
+      <div class="pt">应用场景调用量统计<span class="tag" id="svcMidTag">共享接口 · 调用部门 · 点击柱条联动右侧</span></div>
+      <div class="svcstat">
+        <div><span>共享服务接口数</span><b id="svcStatApi">22</b><small>个</small></div>
+        <div><span>调用部门数量</span><b id="svcStatDept">41</b><small>个</small></div>
+      </div>
       <div class="chart" id="ch-scene"></div>
     </div>
-    <div class="panel" style="width:600px;flex:none">
-      <div class="pt">典型场景清单<span class="tag" id="svcRgtTag">支撑成效可核对</span></div>
-      <div class="tblwrap"><table class="dtable" id="svcTbl"></table></div>
+    <div class="panel" style="width:660px;flex:none">
+      <div class="pt">典型场景清单<span class="tag" id="svcRgtTag">接口 / 部门逐行可核对</span></div>
+      <div class="tblwrap"><table class="dtable compact" id="svcTbl"></table></div>
     </div>
   </div>
 </div>
@@ -621,6 +643,16 @@ const SCENE_LIST=[
  {n:'住房保障资格联审',lib:'hy',w:'批量获取',e:'支撑保障房资格联审'},
  {n:'社保待遇停发校验',lib:'sw',w:'批量获取',e:'拦截重复发放 3,264 笔'},
  {n:'死亡人口信息核验',lib:'sw',w:'查询核验',e:'支撑户籍注销联动'}];
+/* 治理质量规则体系：取自《人口基础库清单数据接入情况_V2（截止11月25日）》「规则汇总」sheet
+   100 条规则 / 10 张目标表 / 4 类规则 / 2 档级别；该 sheet 仅有规则定义，无命中数或合格率 */
+const QUALITY_RULES={
+ total:100, tables:10,
+ types:[['准确性',68],['完整性',11],['一致性',11],['唯一性',10]],
+ levels:[['严重',61],['警告',39]],
+ byTable:[['就业登记信息表',7],['城乡居民养老保险参保',11],['工伤保险参保',12],['失业登记信息表',8],
+          ['领取失业金人员',13],['企业职工养老保险参保',11],['失业保险参保',11],['退休人员信息',9],
+          ['职称证书信息',9],['职业技能证书信息',9]]
+};
 /* 预警仅保留「更新类」：超期未推送、超过 24 小时未更新 */
 const ALARM_MSG={
  red:'【更新预警·超期未推送】婚姻专题库目录「离婚判决调解信息」（省法院，更新周期：每周）超出约定更新周期未推送数据。依据更新预警规则，在该库卡片、接入目录清单与本库清单中标注红色。建议联系供数单位核查推送链路。'};
@@ -777,7 +809,6 @@ LIBS.forEach(l=>LIB_EXT[l.key]={
 function setPage(p){
   curPage=p;
   $$('#topMenu button').forEach(b=>b.classList.toggle('cur',b.dataset.p===p));
-  $('#topMenu').classList.remove('show');
   PAGES.forEach(k=>{ const el=$('#page-'+k); el.style.display=k===p?'flex':'none'; });
   $('#libBar').style.display=p==='ov'?'none':'flex';
   syncLibBar();
@@ -817,65 +848,75 @@ function setMode(m){
 }
 $('#btn-play').onclick=()=>setMode(mode==='auto'?'manual':'auto');
 
-/* ---- R-14：2 秒内连击空白区 3 次，唤出 / 收起页面菜单 ---- */
-let _blankClicks=0, _blankTimer=null;
-const BLANK_EX='button,a,input,select,textarea,label,.panel,.kpi,.kc,.libcard,.topmenu,#mask,#tip,#toast,.modal,.dtable,.tblwrap,.mgpage,.chart';
-document.addEventListener('click',e=>{
-  if(e.target.closest(BLANK_EX)){_blankClicks=0;return;}
-  clearTimeout(_blankTimer);
-  _blankTimer=setTimeout(()=>{_blankClicks=0;},2000);
-  if(++_blankClicks>=3){
-    _blankClicks=0;
-    const m=$('#topMenu'), show=!m.classList.contains('show');
-    m.classList.toggle('show',show);
-    toast(show?'已开启页面菜单（点选项切换页面；空白区再连击 3 次可收起）':'页面菜单已收起');
-  }
-});
+/* 顶部常驻页签：点击切换页面（系统名称在左、四菜单居中，不再需要三连击唤出） */
 $$('#topMenu button').forEach(b=>b.onclick=()=>{ setMode('manual'); setPage(b.dataset.p); });
 
 /* ================= 指标卡列（随所选库联动） ================= */
-function kcards(el,rows){
+function kcards(el,rows,foot){
   $(el).innerHTML=rows.map(r=>`
    <div class="kc" data-tip="${r[0]}|${r[3]}|当前值 ${r[1]} ${r[2]||''}|数据更新时间 2026-11-30 08:00">
      <div class="kv">${r[1]}<small>${r[2]||''}</small></div><div class="kl">${r[0]}</div>
-     ${r[4]?`<div class="ks">${r[4]}</div>`:''}</div>`).join('');
+     ${r[4]?`<div class="ks">${r[4]}</div>`:''}</div>`).join('')+(foot?`<div class="kcf">${foot}</div>`:'');
 }
 function fmt2(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+/* 场景的共享接口数 / 调用部门数：按该库 LIB_EXT 总量分摊，末位补差，逐行合计与左栏 KPI 一致 */
+function sceneApiDept(lib){
+  const list=SCENE_LIST.filter(x=>x.lib===lib), A=LIB_EXT[lib].api, D=LIB_EXT[lib].dept;
+  const w=list.map((x,i)=>1/(1+i*0.3)), sw=w.reduce((a,b)=>a+b,0);
+  let aa=0,dd=0;
+  return list.map((x,i)=>{
+    const a=(i===list.length-1)?A-aa:Math.max(1,Math.round(A*w[i]/sw));
+    const d=(i===list.length-1)?D-dd:Math.max(1,Math.round(D*w[i]/sw));
+    aa+=a; dd+=d; return [a,d];
+  });
+}
 function renderKcols(){
   const l=LIBS.find(x=>x.key===curLib)||LIBS[0], e=LIB_EXT[l.key], name=l.name;
-  if(!l){
-    kcards('#accKpis',[
-      ['供数单位数','32','个','全省去重后供数单位数（各部门存在交叉，不直接相加）'],
-      ['接入目录数','186','条','已接入目录条数（六库合计）'],
-      ['接入业务源系统数','58','个','接入业务源系统数'],
-      ['接入数据量','12,480.60','万条','各目录累计推送的原始记录数','六库合计']]);
-    kcards('#tblKpis',[
-      ['治理后数据量','9,860.25','万条','清洗合并后入库的记录数'],
-      ['治理后目标表数','74','张','治理后目标表数'],
-      ['目标表字段总数','874','个','目标表字段总数'],
-      ['去重合并条数','2,620.35','万条','去重合并条数（接入 − 入库）','12,480.60 − 9,860.25']]);
-    kcards('#svcKpis',[
-      ['共享服务接口数','46','个','已发布共享服务接口数'],
-      ['累计调用次数','3,240.60','万次','按调用日志去重统计'],
-      ['调用部门数量','86','个','省直与市县去重后的调用部门数量'],
-      ['支撑应用场景数','38','个','支撑应用场景数量']]);
-    return;
-  }
+  const accList=ACC_LIST.filter(a=>a.lib===l.key);
+  const fdSum=accList.reduce((t,a)=>t+a.fd,0);
+  const okN=accList.filter(a=>a.ok).length, badN=accList.length-okN;
+  const frq={}; accList.forEach(a=>{frq[a.f]=(frq[a.f]||0)+1;});
+  const frqTxt=Object.keys(frq).map(k=>`${k} <b>${frq[k]}</b>`).join(' / ');
+  const pct=n=>(n/Math.max(accList.length,1)*100).toFixed(1)+'%';
+  const gbSum=accList.reduce((t,a)=>t+parseFloat(a.gb),0).toFixed(1);
+  const latest=accList.map(a=>a.upd).sort().pop();
+  const top3=accList.slice().sort((a,b)=>b.fd-a.fd).slice(0,3);
+  const accFoot=`<div class="kft">接入目录更新状态</div>
+    <div class="kfrow"><span>已更新</span><b>${okN} 条</b></div><div class="kfbar"><i style="width:${pct(okN)}"></i></div>
+    <div class="kfrow"><span>待更新（红色预警）</span><b class="bad">${badN} 条</b></div><div class="kfbar"><i class="red" style="width:${pct(badN)}"></i></div>
+    <div class="kfs">更新周期：${frqTxt}<br>共 <b>${accList.length}</b> 条目录 · <b>${fdSum}</b> 个字段 · 存储 <b>${gbSum}</b> GB<br>最近更新 <b>${latest}</b>，与右侧清单逐行可核对</div>
+    ${top3.map(a=>`<div class="kfline"><span>${a.n}</span><b>${a.fd} 字段</b></div>`).join('')}`;
+  const qt=QUALITY_RULES;
+  const tblFoot=`<div class="kft">质量规则体系概览</div>
+    <div class="kfs">来源：《人口基础库清单数据接入情况》「规则汇总」sheet<br>共 <b>${qt.total}</b> 条规则 · 覆盖 <b>${qt.tables}</b> 张目标表</div>
+    ${qt.types.map(x=>`<div class="kfline"><span>${x[0]}</span><b>${x[1]} 条</b></div>`).join('')}
+    <div class="kfline"><span>严重（ERROR）</span><b>${qt.levels[0][1]} 条</b></div>
+    <div class="kfline"><span>警告（WARN）</span><b>${qt.levels[1][1]} 条</b></div>
+    <div class="kfs">规则为平台级配置，跨库复用；该 sheet 仅含规则定义，无命中数</div>`;
+  const scList=SCENE_LIST.filter(x=>x.lib===l.key), ways={};
+  scList.forEach(x=>{ways[x.w]=(ways[x.w]||0)+1;});
+  const ad=sceneApiDept(l.key);
+  const A=ad.reduce((t,x)=>t+x[0],0), D=ad.reduce((t,x)=>t+x[1],0);
+  const svcFoot=`<div class="kft">服务供给结构</div>
+    <div class="kfrow"><span>共享服务接口</span><b>${A} 个</b></div>
+    <div class="kfrow"><span>调用部门</span><b>${D} 个</b></div>
+    <div class="kfs">按 ${scList.length} 个场景分摊 · 累计调用 <b>${e.calls}</b> 万次<br>接口与部门数逐行合计与左栏 KPI 一致</div>
+    ${Object.keys(ways).map(k=>`<div class="kfline"><span>${k}</span><b>${ways[k]} 个场景</b></div>`).join('')}`;
   kcards('#accKpis',[
     ['供数单位数',l.depts,'个',`${name}供数单位数（各部门存在交叉，不直接相加）`],
     ['接入目录数',l.cats,'条',`${name}已接入目录条数`],
-    ['接入业务源系统数',e.sys,'个','按各库接入数据量占比分摊（原型演示口径）',name],
-    ['接入数据量',l.recs,'万条',`${name}各目录累计推送的原始记录数`,name]]);
+    ['字段数',fdSum,'个',`${name}接入目录字段数合计（与右侧清单「字段数」列一致）`,name],
+    ['接入数据量',l.recs,'万条',`${name}各目录累计推送的原始记录数`,name]],accFoot);
   kcards('#tblKpis',[
     ['治理后数据量',l.gvol,'万条',`${name}清洗合并后入库的记录数`],
     ['治理后目标表数',l.tb,'张',`${name}治理后目标表数`],
     ['目标表字段总数',l.fd,'个',`${name}目标表字段总数`],
-    ['去重合并条数',fmt2(l.rn-l.gn),'万条',`${name}去重合并条数（接入 − 入库）`,`${l.recs} − ${l.gvol}`]]);
+    ['去重合并条数',fmt2(l.rn-l.gn),'万条',`${name}去重合并条数（接入 − 入库）`,`${l.recs} − ${l.gvol}`]],tblFoot);
   kcards('#svcKpis',[
     ['共享服务接口数',e.api,'个','按各库接入数据量占比分摊（原型演示口径）',name],
     ['累计调用次数',e.calls,'万次','按各库接入数据量占比分摊（原型演示口径）',name],
     ['调用部门数量',e.dept,'个','按各库接入数据量占比分摊（原型演示口径）',name],
-    ['支撑应用场景数',l.sc,'个',`${name}支撑应用场景数量`]]);
+    ['支撑应用场景数',l.sc,'个',`${name}支撑应用场景数量`]],svcFoot);
 }
 
 /* ================= 清单表（按所选库过滤 + 中间选中联动右边） ================= */
@@ -916,9 +957,9 @@ function renderTblTbl(){
   const rows=tblRows(curLib), pages=Math.max(1,Math.ceil(rows.length/PER)), cur=Math.min(tblPg,pages-1);
   const pick=selTbl?rows.find(t=>t.n===selTbl):null;
   const l=LIBS.find(x=>x.key===curLib);
-  $('#tblMidTag').textContent=pick?`已选 ${pick.n} · 再次点击该行取消`:'点击表行联动右侧 · 更新超 24 小时行末标红';
-  $('#tblFtTag').textContent=pick?`${pick.n} · ${pick.fd} 个字段`:`${libName(curLib)}目标表字段合计 ${l?l.fd:874} 个`;
-  $('#tblNullTag').textContent=pick?`${pick.n} · 空值较多字段`:'TOP 5 · 单位：万条';
+  $('#tblMidTag').textContent=pick?`已选 ${pick.n} · 再次点击该行取消`:'点击表行查看字段清单 · 更新超 24 小时行末标红';
+  $('#qTypeTag').textContent=pick?`已选 ${pick.n}`:'100 条规则 · 4 类';
+  $('#qTableTag').textContent=pick?`${pick.n} · 规则复用`:'10 张表 · 单位：条';
   $('#tblTbl').innerHTML=`<thead><tr><th style="width:40px">序号</th><th style="width:30%">目标表名称</th><th>所属库</th><th style="text-align:right">记录数</th><th style="text-align:right">字段数</th><th>更新时间</th><th style="width:90px">操作</th></tr></thead><tbody>`+
    (rows.length?rows.slice(cur*PER,cur*PER+PER).map((r,i)=>{
      const lb=LIBS.find(x=>x.key===r.lib), late=r.upd<'2026-11-29 08:00';
@@ -951,21 +992,30 @@ function openFields(t){
      <span class="lchip" style="--lc:${l.c}">${l.name}</span>
      <span class="num" style="color:var(--muted)">记录 ${t.recs} 万条 · 字段 ${t.fd} 个 · 更新 ${t.upd}</span></div>
    <table class="dtable"><thead><tr><th style="width:32%">字段名</th><th>字段类型</th><th style="text-align:right">空值记录数</th><th>说明</th></tr></thead><tbody>
-   ${rows.map(f=>`<tr><td class="num">${f[0]}</td><td>${f[1]}</td><td class="num" style="text-align:right;${f[2]>100?'color:var(--warn)':''}">${f[2]===0?'0':fmtWan(f[2])}</td><td style="color:var(--muted);font-size:12px">${f[2]>100?'空值记录较多，见右侧空值分析':''}</td></tr>`).join('')}
+   ${rows.map(f=>`<tr><td class="num">${f[0]}</td><td>${f[1]}</td><td class="num" style="text-align:right;${f[2]>100?'color:var(--warn)':''}">${f[2]===0?'0':fmtWan(f[2])}</td><td style="color:var(--muted);font-size:12px">${f[2]>100?'空值记录较多，建议核查完整性规则':''}</td></tr>`).join('')}
    </tbody></table>
    <p style="color:var(--muted);font-size:12px">字段类型：字符型 / 数值型 / 日期型 / 代码型；空值以实际条数呈现，不使用百分比。</p>`);
 }
 function fmtWan(n){ return (n/10000).toFixed(2)+' 万条'; }
 function renderSvcTbl(){
-  const rows=svcRows(curLib,selSvc);
-  $('#svcRgtTag').textContent=selSvc?`已选 ${selSvc}`:`共 ${rows.length} 个场景 · 支撑成效可核对`;
-  $('#svcMidTag').textContent=selSvc?`已选 ${selSvc} · 再次点击柱条取消`:`全部 ${sceneRank(curLib).length} 个场景 · 点击柱条联动右侧`;
-  $('#svcTbl').innerHTML=`<thead><tr><th style="width:40px">序号</th><th style="width:26%">场景名称</th><th>所属库</th><th>服务方式</th><th style="width:32%">支撑成效（可核对）</th></tr></thead><tbody>`+
-   (rows.length?rows.map((x,i)=>{const l=LIBS.find(y=>y.key===x.lib);return `
+  const rows=svcRows(curLib,selSvc), all=SCENE_LIST.filter(x=>x.lib===curLib);
+  const ad=sceneApiDept(curLib);
+  const A=ad.reduce((t,x)=>t+x[0],0), D=ad.reduce((t,x)=>t+x[1],0);
+  $('#svcStatApi')&&($('#svcStatApi').textContent=A);
+  $('#svcStatDept')&&($('#svcStatDept').textContent=D);
+  $('#svcRgtTag').textContent=selSvc?`已选 ${selSvc} · 接口 ${A} 个 / 部门 ${D} 个`
+    :`共 ${rows.length} 个场景 · 接口 ${A} 个 / 部门 ${D} 个`;
+  $('#svcMidTag').textContent=selSvc?`已选 ${selSvc} · 再次点击柱条取消`
+    :`共享接口 ${A} 个 · 调用部门 ${D} 个 · 点击柱条联动右侧`;
+  $('#svcTbl').innerHTML=`<thead><tr><th style="width:36px">序号</th><th style="width:24%">场景名称</th>
+    <th style="text-align:right">共享接口</th><th style="text-align:right">调用部门</th><th>服务方式</th>
+    <th style="width:30%">支撑成效（可核对）</th></tr></thead><tbody>`+
+   (rows.length?rows.map(x=>{const i=all.indexOf(x);return `
     <tr><td class="num">${i+1}</td><td>${esc(x.n)}</td>
-     <td><span class="lchip" style="--lc:${l.c}">${l.name}</span></td><td>${x.w}</td>
-     <td style="color:var(--ok)">${esc(x.e)}</td></tr>`;}).join('')
-    :emptyRow(5,'该筛选条件下暂无场景'))+'</tbody>';
+     <td class="num" style="text-align:right;color:var(--blue);font-weight:600">${ad[i][0]}</td>
+     <td class="num" style="text-align:right;color:var(--deep);font-weight:600">${ad[i][1]}</td>
+     <td>${x.w}</td><td style="color:var(--ok)">${esc(x.e)}</td></tr>`;}).join('')
+    :emptyRow(6,'该筛选条件下暂无场景'))+'</tbody>';
 }
 
 /* ================= ECharts（浅色政务主题 · 按库过滤 + 点击联动） ================= */
@@ -1034,24 +1084,21 @@ function initPageCharts(){
     renderAccTbl();
   }
   if(curPage==='tbl'){
-    const c=mk('ch-ftype');
-    const pick=selTbl?tblRows(curLib).find(t=>t.n===selTbl):null;
-    const ft=pick?tableFt(pick):libFt(curLib);
-    c&&c.setOption({tooltip:{...TIP,formatter:'{b}：{c} 个（{d}%）'},
-     legend:{orient:'vertical',right:10,top:'center',textStyle:{color:'#6078A0'},itemWidth:12,itemHeight:9},
-     series:[{type:'pie',radius:['44%','68%'],center:['36%','52%'],
-      label:{show:false},itemStyle:{borderColor:'#FFFFFF',borderWidth:2},
-      data:[{name:'字符型',value:ft[0],itemStyle:{color:'#1E6FE8'}},{name:'数值型',value:ft[1],itemStyle:{color:'#4A9BFF'}},
-        {name:'日期型',value:ft[2],itemStyle:{color:'#7FB6FA'}},{name:'代码型',value:ft[3],itemStyle:{color:'#E8A317'}}]}]},true);
-    const n=mk('ch-null'), nt=pick?tableNull(pick):libNullTop(curLib);
-    if(n){
-      if(!nt.length){ n.clear(); }
-      else n.setOption({tooltip:{...TIP,formatter:p=>`${p.name}<br/>空值记录：<b>${p.value.toFixed(2)}</b> 万条`},
-       grid:{left:230,right:60,top:10,bottom:8},
-       xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:nt.map(x=>x[0]),...AX,axisLabel:{color:'#2B3F5C',fontSize:12}},
-       series:[{type:'bar',barWidth:11,data:nt.map(x=>x[1]),itemStyle:{color:'#E8A317',borderRadius:[0,3,3,0]},
-        label:{show:true,position:'right',color:'#A46B00',fontSize:11,formatter:p=>p.value.toFixed(2)+' 万条'}}]},true);
-    }
+    const qt=QUALITY_RULES;
+    const c=mk('ch-qtype');
+    c&&c.setOption({tooltip:{...TIP,formatter:'{b}：{c} 条（{d}%）'},
+     legend:{orient:'vertical',right:8,top:'center',textStyle:{color:'#6078A0'},itemWidth:12,itemHeight:9},
+     series:[{type:'pie',radius:['42%','66%'],center:['34%','52%'],label:{show:false},
+      itemStyle:{borderColor:'#FFFFFF',borderWidth:2},
+      data:qt.types.map((x,i)=>({name:x[0],value:x[1],itemStyle:{color:['#1E6FE8','#4A9BFF','#7FB6FA','#E8A317'][i]}}))}]},true);
+    const n=mk('ch-qtable');
+    n&&n.setOption({tooltip:{...TIP,formatter:p=>`${p.name}<br/>质量规则：<b>${p.value}</b> 条`},
+     grid:{left:150,right:56,top:10,bottom:8},
+     xAxis:{type:'value',...AX},yAxis:{type:'category',inverse:true,data:qt.byTable.map(x=>x[0]),...AX,
+       axisLabel:{color:'#2B3F5C',fontSize:11}},
+     series:[{type:'bar',barWidth:10,data:qt.byTable.map(x=>x[1]),
+      itemStyle:{color:'#2B7BF6',borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',color:'#6078A0',fontSize:11,formatter:p=>p.value+' 条'}}]},true);
     renderTblTbl();
   }
   if(curPage==='svc'){
