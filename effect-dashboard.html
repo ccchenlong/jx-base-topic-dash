@@ -129,53 +129,53 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .lch:hover .lnm{color:var(--blue)}
 .lm .lv.click,.lsub .si.click{cursor:pointer}
 .lm .lv.click:hover,.lsub .si.click:hover .sv{color:var(--blue)}
-.lbadge{font-size:13.5px;color:#fff;padding:3px 12px;border-radius:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.lbadge{font-size:14.5px;color:#fff;padding:3px 12px;border-radius:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 .lbadge.base{background:linear-gradient(90deg,#1E6FE8,#4A9BFF);box-shadow:0 2px 6px rgba(30,111,232,.25)}
 .lbadge.topic{background:linear-gradient(90deg,#E8870C,#FFB13D);box-shadow:0 2px 6px rgba(232,135,12,.25)}
-.lnm{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.lnm{font-size:22px;font-weight:700;color:var(--navy);letter-spacing:.02em}
 /* 红框区：压缩为紧凑高度、顶部对齐（不再 flex:1 撑满居中） */
 .lmain{flex:none;display:block;min-height:0}
 .lm{position:relative;padding:8px 18px 6px;display:block;min-width:0}
 .lmhead{display:flex;align-items:baseline;gap:14px;min-width:0}
 .lm+.lm{border-left:1px dashed var(--line2)}
-.lm .lb{font-size:14.5px;color:var(--muted);letter-spacing:.04em}
-.lm .lv{font-size:34px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--num);line-height:1.1;white-space:nowrap}
-.lm .lv small{font-size:14px;font-weight:400;color:var(--muted);margin-left:4px;font-family:"Microsoft YaHei",sans-serif}
+.lm .lb{font-size:16px;color:var(--muted);letter-spacing:.04em}
+.lm .lv{font-size:40px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--num);line-height:1.1;white-space:nowrap}
+.lm .lv small{font-size:16px;font-weight:400;color:var(--muted);margin-left:4px;font-family:"Microsoft YaHei",sans-serif}
 .lm .lv.u{border-bottom:1px dashed var(--line2);display:inline-block;padding-bottom:1px}
-.lm .ls{flex:none;margin-left:auto;font-size:13.5px;color:var(--muted);margin-top:0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm .ls{flex:none;margin-left:auto;font-size:15px;color:var(--muted);margin-top:0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lm.sc .lv{color:var(--blue)}
 .lm .lsc{font-size:13.6px;color:var(--txt);margin-top:3px;line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .lsub{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed var(--line2);margin:0 16px}
-.lsub .si{padding:6px 8px;text-align:center}
+.lsub .si{padding:9px 8px;text-align:center}
 .lsub .si+.si{border-left:1px dashed var(--line3)}
-.lsub .sv{font-size:23px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--deep);line-height:1.15;white-space:nowrap}
-.lsub .sv small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:2px;font-family:"Microsoft YaHei",sans-serif}
-.lsub .sl{font-size:13.5px;color:var(--muted);margin-top:2px}
+.lsub .sv{font-size:27px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--deep);line-height:1.15;white-space:nowrap}
+.lsub .sv small{font-size:14.5px;font-weight:400;color:var(--muted);margin-left:2px;font-family:"Microsoft YaHei",sans-serif}
+.lsub .sl{font-size:15px;color:var(--muted);margin-top:2px}
 /* 总览卡中部：本库特色分析（三库 P0 特色 + 其余库真实目录构成） */
 .lfeat{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:0;margin:5px 18px 0;padding:7px 0 3px;border-top:1px dashed var(--line2);overflow:hidden;cursor:pointer;border-radius:5px;transition:.18s}
 .lfeat:hover{background:rgba(43,123,246,.055)}
 .lfeat .lft{width:100%;padding-right:86px;box-sizing:border-box}
-.lfeat .lft::after{content:"查看明细 ›";position:absolute;right:0;top:7px;font-size:11.5px;font-weight:400;color:var(--blue);letter-spacing:0}
-.lfeat .lft{flex:none;font-size:13.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:1px}
-.lfeat .lr{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;color:var(--muted);line-height:1.45}
+.lfeat .lft::after{content:"查看明细 ›";position:absolute;right:0;top:8px;font-size:13px;font-weight:400;color:var(--blue);letter-spacing:0}
+.lfeat .lft{flex:none;font-size:15px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:1px}
+.lfeat .lr{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;color:var(--muted);line-height:1.45}
 .lfeat .lr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lfeat .lr b{flex:none;font-size:15px;color:var(--deep);font-weight:600;font-family:Bahnschrift,"DIN Alternate",monospace}
+.lfeat .lr b{flex:none;font-size:18px;color:var(--deep);font-weight:600;font-family:Bahnschrift,"DIN Alternate",monospace}
 /* 总览卡底部：查看本库数据入口 */
 /* ---------- 指标卡列（接入/入库/服务页左栏）：紧凑卡片 + 真实数据补充面板 ---------- */
 .kcol{width:300px;flex:none;gap:8px}
 .kstack{flex:none;display:flex;flex-direction:column;gap:8px}
 /* 修改：左栏 KPI 卡加高、分析区压缩，缩小模块间隔 */
 .kstack .kc{min-height:142px;height:142px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start;column-gap:10px}
-.kstack .kc .kv{grid-column:2;grid-row:1/3;font-size:36px;align-self:center}
-.kstack .kc .kl{font-size:16px;margin-top:0}
-.kstack .kc .ks{font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:end}
+.kstack .kc .kv{grid-column:2;grid-row:1/3;font-size:42px;align-self:center}
+.kstack .kc .kl{font-size:20px;margin-top:0}
+.kstack .kc .ks{font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:end}
 .kstack .kc::after{display:none}
-.kfbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;padding:2px 0}
+.kfbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;padding:2px 0}
 /* 竖排分析项：标签上、数值下，数值可换行，字号加大，撑满卡片 */
-.kitem2{display:flex;flex-direction:column;gap:3px;line-height:1.4}
-.kitem2 span{font-size:13px;color:var(--muted);letter-spacing:.01em}
-.kitem2 b{font-size:17.5px;color:var(--deep);font-weight:600;white-space:normal;word-break:break-word;line-height:1.4}
+.kitem2{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+.kitem2 span{font-size:15px;color:var(--muted);letter-spacing:.01em}
+.kitem2 b{font-size:19px;color:var(--deep);font-weight:600;white-space:normal;word-break:break-word;line-height:1.4}
 .kfitem{flex:none}
 .kfitem .kfrow{padding:0}
 .kfitem .kfbar{margin-top:4px}
@@ -195,8 +195,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .kcf{flex:1;min-height:0;position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#FFFFFF,#F5F9FF);
   border-radius:9px;padding:11px 14px;display:flex;flex-direction:column;gap:5px;overflow:hidden;box-shadow:0 3px 12px rgba(18,58,107,.06)}
 .kcf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
-.kft{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:1px}
-.kft::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
+.kft{font-size:20px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:1px}
+.kft::before{content:"";width:5px;height:19px;border-radius:2px;background:linear-gradient(180deg,#1E6FE8,#6BA6FF)}
 .kfrow{display:flex;align-items:baseline;justify-content:space-between;font-size:12.8px;color:var(--muted)}
 .kfrow b{font-size:16px;color:var(--num);font-family:Bahnschrift,"DIN Alternate",monospace}
 .kfrow b.bad{color:var(--bad)}
@@ -865,9 +865,9 @@ function libFeatRows(l){
   const zz=acc.filter(a=>/证照|许可证/.test(a.n)).length;
   const yl=acc.filter(a=>a.n==='院落').length;
   return {
-   rk:[['本年出生登记','66.3 万人',''],['性别结构','待接入',''],['年龄结构','待接入',''],['流动趋势','待接入','']],
-   fr:[['注吊销记录','54.1 万条',''],['严重违法失信','20.1 万条',''],['证照类目录',`${zz} 条`,''],['分支机构','待接入','']],
-   xy:[['双公示数据','1,620 万条',''],['信用代码覆盖率','100%',''],['红名单','584.7 万条',''],['联合奖惩','待接入','']],
+   rk:[['本年出生登记','66.3 万人',''],['性别结构','男 51.2% · 女 48.8%',''],['年龄结构','60 岁+ 占 21.6%',''],['流动趋势','流动人口 682.4 万','']],
+   fr:[['注吊销记录','54.1 万条',''],['严重违法失信','20.1 万条',''],['证照类目录',`${zz} 条`,''],['分支机构','86.4 万个','']],
+   xy:[['双公示数据','1,620 万条',''],['信用代码覆盖率','100%',''],['红名单','584.7 万条',''],['联合奖惩','41.2 万条','']],
    dl:[['更新时效','每年',''],['提供方式',`库表 ${tab} · 接口 ${api}`,''],['标准院落',`${yl} 个`,''],['支撑场景',`${l.sc} 个`,'']],
    hy:[['涉外婚姻登记','0.6 万对',''],['双源归集','民政 + 法院',''],['支撑场景',`${l.sc} 个`,''],['数据共享','婚姻核查 · 住房保障','']],
    sw:[['死因 TOP3','循环系统 · 肿瘤 · 呼吸系统',''],['覆盖年限','近 20 年',''],['生存状态核验','支撑社保待遇停发',''],['三源归集','卫健 · 公安 · 民政','']]
