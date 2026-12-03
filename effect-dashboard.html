@@ -219,13 +219,53 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .gstep:hover{border-color:var(--line2);background:#F2F7FF}
 .gstep .gv{font-size:17px;font-weight:700;color:var(--blue);font-family:Bahnschrift,"DIN Alternate",monospace;white-space:nowrap}
 .gstep .gv small{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:3px;font-family:"Microsoft YaHei",sans-serif}
-.gactions{flex:1;min-height:0;overflow:auto;padding:3px 16px 10px}
-.gact{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.gact:last-child{border-bottom:none}
-.gact:hover{background:rgba(43,123,246,.05)}
-.gact .at{font-size:13.5px;font-weight:600;color:var(--deep)}
-.gact .av{font-size:15px;font-weight:700;color:var(--blue);font-family:Bahnschrift,"DIN Alternate",monospace;white-space:nowrap}
 .gact .ad{grid-column:1/-1;font-size:11.8px;color:var(--muted);line-height:1.45}
+/* 治理入库左栏：本库治理成效汇总 */
+.govsum{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 16px 12px}
+.govsum .gsmain{flex:30;min-height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:2px 0;border-bottom:1px dashed var(--line2)}
+.govsum .gsmain .gsl{font-size:14.5px;color:var(--muted);letter-spacing:.04em}
+.govsum .gsmain .gsv{font-size:44px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--orange);line-height:1.1;margin-top:2px}
+.govsum .gsmain .gsv small{font-size:16px;font-weight:400;color:var(--muted);margin-left:5px;font-family:"Microsoft YaHei",sans-serif}
+.govsum .gsmet{flex:20;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;gap:8px;align-items:stretch}
+.govsum .gsmet .gm{text-align:center;padding:6px 4px;border:1px solid var(--line);border-radius:7px;background:var(--card2);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.govsum .gsmet .gm b{display:block;font-size:20px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--num);line-height:1.2}
+.govsum .gsmet .gm span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.govsum .gstags{flex:20;min-height:0;display:flex;flex-wrap:wrap;gap:7px;align-content:center;justify-content:center}
+.govsum .gstags .gtg{font-size:13.5px;color:var(--blue);border:1px solid var(--blue3);border-radius:13px;padding:5px 13px;background:#fff;white-space:nowrap}
+.govsum .gsval{flex:15;min-height:0;font-size:13.5px;color:var(--muted);line-height:1.6;padding:8px 12px;border-left:3px solid var(--blue);
+  background:rgba(43,123,246,.06);border-radius:0 6px 6px 0;display:flex;align-items:center}
+.govsum .gsnodes{flex:15;min-height:0;display:flex;gap:8px;align-items:stretch}
+.govsum .gsnodes .gn{flex:1;text-align:center;font-size:12.5px;color:var(--deep);padding:6px 4px;border:1px solid var(--line);border-radius:7px;background:var(--card2);line-height:1.35;display:flex;align-items:center;justify-content:center}
+/* 治理入库右栏：治理能力亮点（标签形式） */
+.gcaps{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:14px 18px}
+.gcaps .gcap{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(90deg,#F7FAFF,#FFFFFF)}
+.gcaps .gcap i{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;background:linear-gradient(150deg,#2B7BF6,#1E6FE8)}
+.gcaps .gcap span{font-size:15px;font-weight:600;color:var(--deep);letter-spacing:.02em}
+/* 数据接入/场景服务左栏：接入汇总 / 服务成效汇总（政务观摩风单卡） */
+.accsum,.svcsum{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:10px 16px 14px}
+/* 4 个核心大数：2×2 网格（主指标区） */
+.sumgrid{flex:30;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
+.sumgrid .sg{text-align:center;padding:6px 6px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#FFFFFF,#F8FBFF);display:flex;flex-direction:column;justify-content:center}
+.sumgrid .sg b{display:block;font-size:26px;font-weight:700;font-family:Bahnschrift,"DIN Alternate",monospace;color:var(--num);line-height:1.15}
+.sumgrid .sg b small{font-size:13px;font-weight:400;color:var(--muted);margin-left:2px;font-family:"Microsoft YaHei",sans-serif}
+.sumgrid .sg span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.3}
+/* 标签组标题（辅助指标/标签区） */
+.sumblk{flex:20;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.sumblk .sbt{font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:5px}
+.sumtags{display:flex;flex-wrap:wrap;gap:7px;align-content:center}
+.sumtags .stg{font-size:13px;color:var(--blue);border:1px solid var(--blue3);border-radius:12px;padding:3px 11px;background:#fff;white-space:nowrap}
+/* 价值小结：绿色对勾（蓝底提示条风格，绿色对勾标识） */
+.sumval{flex:15;min-height:0;font-size:13.5px;color:var(--txt);line-height:1.6;padding:9px 11px;border:1px solid rgba(30,111,232,.28);
+  background:rgba(30,111,232,.06);border-radius:7px;display:flex;flex-direction:column;justify-content:center}
+.sumval .svline{display:flex;gap:7px;align-items:flex-start}
+.sumval .svline+.svline{margin-top:4px}
+.sumval .svline i{flex:none;color:var(--ok);font-size:14px;margin-top:2px}
+/* 底部备注小字（能力节点区） */
+.sumfoot{flex:15;min-height:0;font-size:12.5px;color:var(--muted);padding-top:4px;border-top:1px dashed var(--line2);line-height:1.5;display:flex;align-items:center}
+.sumfoot b{color:var(--deep)}
+/* 服务页底部能力节点区（无备注时用三个小节点填充） */
+.sumnodes{flex:15;min-height:0;display:flex;gap:8px;align-items:center}
+.sumnodes .gn{flex:1;text-align:center;font-size:12.5px;color:var(--deep);padding:7px 4px;border:1px solid var(--line);border-radius:7px;background:var(--card2);line-height:1.35}
 /* 场景服务页：中间栏顶部双指标条（共享接口 / 调用部门） */
 .svcstat{flex:none;display:flex;gap:12px;padding:10px 18px 2px}
 .svcstat>div{flex:1;display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:7px;background:var(--card2);padding:8px 14px}
@@ -396,8 +436,13 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
 
   <!-- 数据接入页 -->
   <div class="ov" id="page-acc" style="flex:1;display:none">
-    <div class="col kcol" id="accKpis" style="width:300px"></div>
-    <div class="panel" style="width:560px;flex:none">
+    <div class="col" style="width:340px;flex:none">
+      <div class="panel" style="flex:1">
+        <div class="pt">接入汇总<span class="tag" id="accSumTag">人口基础库</span></div>
+        <div class="accsum" id="accSum"></div>
+      </div>
+    </div>
+    <div class="panel" style="width:540px;flex:none">
       <div class="pt">数源部门接入量统计<span class="tag" id="accMidTag">单位：万条</span></div>
       <div class="chart" id="ch-dept"></div>
     </div>
@@ -410,27 +455,37 @@ tr.currow td:first-child{border-left:3px solid var(--blue)}
 
   <!-- 治理入库页 -->
   <div class="ov" id="page-tbl" style="flex:1;display:none">
-    <div class="col kcol" id="tblKpis"></div>
+    <div class="col" style="width:340px;flex:none">
+      <div class="panel" style="flex:1">
+        <div class="pt">本库治理成效汇总<span class="tag" id="govSumTag">人口基础库</span></div>
+        <div class="govsum" id="govSum"></div>
+      </div>
+    </div>
     <div class="panel" style="flex:1;min-width:0">
       <div class="pt">治理后目标表情况<span class="tag" id="tblMidTag">记录数单位：万条</span></div>
       <div class="tblwrap"><table class="dtable" id="tblTbl"></table></div>
       <div class="mgpage" id="tblPg"></div>
     </div>
-    <div class="col" style="width:500px;flex:none">
-      <div class="panel" style="flex:1.05">
+    <div class="col" style="width:400px;flex:none">
+      <div class="panel" style="flex:1.15">
         <div class="pt">本库治理链路<span class="tag" id="govLibTag">人口基础库</span></div>
         <div class="gchain" id="govChain"></div>
       </div>
       <div class="panel" style="flex:1">
-        <div class="pt">本库治理动作与成效<span class="tag" id="govActTag">人口基础库</span></div>
-        <div class="gactions" id="govActions"></div>
+        <div class="pt">治理能力亮点<span class="tag">标签形式</span></div>
+        <div class="gcaps" id="govCaps"></div>
       </div>
     </div>
   </div>
 
   <!-- 场景服务页 -->
   <div class="ov" id="page-svc" style="flex:1;display:none">
-    <div class="col kcol" id="svcKpis"></div>
+    <div class="col" style="width:340px;flex:none">
+      <div class="panel" style="flex:1">
+        <div class="pt">服务成效汇总<span class="tag" id="svcSumTag">人口基础库</span></div>
+        <div class="svcsum" id="svcSum"></div>
+      </div>
+    </div>
     <div class="panel" style="flex:1;min-width:0">
       <div class="pt">应用场景调用量统计<span class="tag" id="svcMidTag">单位：万次</span></div>
       <div class="svcstat">
@@ -738,9 +793,14 @@ function bandPop(k){
     return ['规则模板',`<div class="mgrid"><div><span>规则模板（去重）</span><b>${q.templates} 种</b></div><div><span>被检字段（去重）</span><b>${q.fieldsCovered} 个</b></div></div>
       <p style="color:var(--muted);font-size:12.5px;margin-top:8px">模板为平台级配置、跨库复用；典型模板：关键字段非空、18 位身份证校验（GB 11643）、证件类型代码枚举检查等。</p>`];
   }
-  if(k==='vol') return ['接入数据量 · 全局汇总',`<div class="mgrid"><div><span>全局接入数据量</span><b>2.08 亿条</b></div><div><span>接入目录 / 数源部门</span><b>136 条 / 27 个</b></div></div>`];
+  if(k==='vol'){
+    /* v3.0 直报：全局接入数据量由六库求和派生（直报值生效后随填报值变化） */
+    const tot=LIBS.reduce((t,l)=>t+(+l.accVol||0),0);
+    return ['接入数据量 · 全局汇总',`<div class="mgrid"><div><span>全局接入数据量</span><b>${(tot/10000).toFixed(2)} 亿条</b></div><div><span>接入目录 / 数源部门</span><b>${TOP.cats} 条 / ${TOP.units} 个</b></div></div>`];
+  }
   if(k==='gvol'){
-    return ['治理后数据量 · 全局汇总',`<div class="mgrid"><div><span>接入数据量</span><b>2.08 亿条</b></div><div><span>治理后数据量</span><b>1.96 亿条</b></div><div><span>全局净变化</span><b>−1,205 万条</b></div><div><span>治理方式</span><b>去重合并 / 核验补全</b></div></div>`];
+    const ta=LIBS.reduce((t,l)=>t+(+l.accVol||0),0), tg=LIBS.reduce((t,l)=>t+(+GOV_VOL[l.key][1]||0));
+    return ['治理后数据量 · 全局汇总',`<div class="mgrid"><div><span>接入数据量</span><b>${(ta/10000).toFixed(2)} 亿条</b></div><div><span>治理后数据量</span><b>${(tg/10000).toFixed(2)} 亿条</b></div><div><span>全局净变化</span><b>${tg-ta>=0?'+':'−'}${Math.abs(Math.round(tg-ta)).toLocaleString('en-US')} 万条</b></div><div><span>治理方式</span><b>去重合并 / 核验补全</b></div></div>`];
   }
   if(k==='gtab'){
     const l=LIBS.find(x=>x.key===curLib)||LIBS[0], rows=tblRows(l.key);
@@ -841,7 +901,8 @@ function renderTopBand(p){
      +kpiCell('已更新目录','135 / 136','条','超期未推送 1 条已标注预警','clickable','data-band="upd"')
      +kpiCell('治理环节','4','个','数据接入 → 治理加工 → 治理入库 → 服务应用','clickable','data-band="gact"');
   }else if(p==='svc'){
-    const w={}; SCENE_LIST.forEach(x=>w[x.w]=(w[x.w]||0)+1);
+    /* v3.0 直报：服务方式构成——导入后按各库直报值求和，未导入按场景清单统计 */
+    const w=(E_WAY&&LIBS.every(l=>E_WAY[l.key]))?(()=>{const m={'批量获取':0,'查询核验':0,'接口调用':0,'订阅推送':0};LIBS.forEach(l=>{const e=E_WAY[l.key];m['批量获取']+=e['批量获取']||0;m['查询核验']+=e['查询核验']||0;m['接口调用']+=e['接口调用']||0;m['订阅推送']+=e['订阅推送']||0;});return m;})():(()=>{const m={};SCENE_LIST.forEach(x=>{m[x.w]=(m[x.w]||0)+1;});return m;})();
     const top=SCENE_LIST.slice().sort((a,b)=>b.calls-a.calls)[0];
     cells=kpiCell('共享服务接口',TOP.api,'个','六库共享服务接口合计','clickable','data-band="api"')
      +kpiCell('调用部门数',TOP.deptCnt,'个','已调用共享服务的部门单位','clickable','data-band="svcdept"')
@@ -864,7 +925,7 @@ function libFeatRows(l){
   const tab=acc.filter(a=>a.way.indexOf('库表')>=0).length, api=acc.filter(a=>a.way.indexOf('接口')>=0).length;
   const zz=acc.filter(a=>/证照|许可证/.test(a.n)).length;
   const yl=acc.filter(a=>a.n==='院落').length;
-  return {
+  const rows={
    rk:[['本年出生登记','66.3 万人',''],['性别结构','男 51.2% · 女 48.8%',''],['年龄结构','60 岁+ 占 21.6%',''],['流动趋势','流动人口 682.4 万','']],
    fr:[['注吊销记录','54.1 万条',''],['严重违法失信','20.1 万条',''],['证照类目录',`${zz} 条`,''],['分支机构','86.4 万个','']],
    xy:[['双公示数据','1,620 万条',''],['信用代码覆盖率','100%',''],['红名单','584.7 万条',''],['联合奖惩','41.2 万条','']],
@@ -872,6 +933,9 @@ function libFeatRows(l){
    hy:[['涉外婚姻登记','0.6 万对',''],['双源归集','民政 + 法院',''],['支撑场景',`${l.sc} 个`,''],['数据共享','婚姻核查 · 住房保障','']],
    sw:[['死因 TOP3','循环系统 · 肿瘤 · 呼吸系统',''],['覆盖年限','近 20 年',''],['生存状态核验','支撑社保待遇停发',''],['三源归集','卫健 · 公安 · 民政','']]
   }[l.key];
+  /* v3.0 直报：导入后按「特色指标一~四」按序覆盖（未填报槽位保留演示/派生值） */
+  if(E_FT&&E_FT[l.key])E_FT[l.key].forEach((p,i)=>{if(p&&rows[i])rows[i]=[p[0],p[1],''];});
+  return rows;
 }
 function libFeat(l){
   return `<div class="lfeat" data-feat="${l.key}"><div class="lft">${FEAT_TITLES[l.key]}</div>`+
@@ -962,12 +1026,19 @@ function libFourMetrics(key){
    hy:[['结婚登记','24.8 万对'],['离婚登记','8.6 万对'],['初婚年龄','29.3 岁']],
    sw:[['卫健证明','34.6 万条'],['公安注销','35.2 万条'],['民政火化','33.8 万条']]
   };
-  return M[key];
+  /* v3.0 直报：导入后按「中间指标一/二/三」覆盖（未填报槽位保留演示值） */
+  return (E_FM&&E_FM[key])||M[key];
 }
 function libMetric(key,m){
   const l=LIBS.find(x=>x.key===key), acc=ACC_LIST.filter(a=>a.lib===key);
   if(m==='main'){
-    const rows=key==='dl'?mainRowsDl():MAIN_DET[key];
+    /* v3.0 直报：导入后主指标明细优先取「特色指标 + 中间指标」直报值，未导入回落演示构成 */
+    let rows=null;
+    if(E_FT&&E_FT[key]){
+      const f=(E_FT[key]||[]).filter(Boolean).map(x=>[x[0],x[1]]).concat((E_FM[key]||[]).filter(Boolean).map(x=>[x[0],x[1]]));
+      if(f.length)rows=f;
+    }
+    if(!rows)rows=key==='dl'?mainRowsDl():MAIN_DET[key];
     openModal(l.name+' · '+l.main.label+' · 构成与关联指标',`
      <table class="dtable"><thead><tr><th>指标项</th><th style="text-align:right;width:220px">数值</th></tr></thead><tbody>${
       rows.map(x=>`<tr><td class="wrap">${x[0]}</td><td style="text-align:right">${x[1]}</td></tr>`).join('')}</tbody></table>
@@ -1044,17 +1115,70 @@ const GOV_DETAIL={
  sw:{stages:[['数据接入','3 条目录','卫健 / 公安 / 民政'],['治理加工','+18 万条','三源核验补全'],['治理入库','108 万条','6 张目标表'],['服务应用','2 个场景','176 万次调用']],
      actions:[['三源归集','3 个来源','死亡证明、户籍注销、殡葬火化归集'],['核验补全','+18 万条','补全缺失死亡人员记录'],['生存状态核验','97.2%','三源交叉一致率'],['服务化应用','2 个场景','生存信息核查、社保待遇停发']]}
 };
+/* 治理入库页左栏「本库治理成效汇总」+ 右栏「治理能力亮点」（按库差异化；业务量均为示例量级） */
+const GOV_SUMMARY={
+ rk:{main:'治理后有效数据量',v:'11,880',u:'万条',metrics:[['标准化目标表','18 张'],['标准化字段','593 个'],['跨源核验部门','18 个']],
+     tags:['清理冗余无效数据 792 万条','主数据统一标准化','多源交叉核验','形成统一人口底数'],
+     value:'实现多源数据归一，支撑跨部门核验、一表共享',
+     caps:['统一身份证主标识','多部门交叉比对','标准化共享服务','常态化数据更新']},
+ fr:{main:'治理后有效主体量',v:'4,620',u:'万条',metrics:[['标准化目标表','14 张'],['标准化字段','393 个'],['跨源核验部门','9 个']],
+     tags:['清理冗余无效数据 381 万条','主体代码校验','多源核验','形成统一法人底数'],
+     value:'统一社会信用代码主标识，支撑惠企政策、企业画像',
+     caps:['统一社会信用代码','多部门交叉比对','标准化共享服务','常态化数据更新']},
+ xy:{main:'治理后有效记录量',v:'1,215',u:'万条',metrics:[['标准化目标表','12 张'],['名单归集','红黑名单'],['跨源核验部门','10 个']],
+     tags:['清理冗余无效数据 56 万条','名单分类归集','主体代码校验','形成统一信用底数'],
+     value:'红黑名单分类归集，支撑信用核查、企业融资对接',
+     caps:['统一信用代码主标识','多部门交叉比对','标准化共享服务','常态化数据更新']},
+ dl:{main:'治理后有效图层',v:'20',u:'个',metrics:[['标准化目标表','16 张'],['矢量要素','1,860 万'],['跨源核验部门','8 个']],
+     tags:['坐标统一校正','要素融合','服务发布','形成统一空间底图'],
+     value:'统一空间参考，支撑国土空间规划、应急指挥调度',
+     caps:['统一空间坐标系','多部门要素融合','标准化服务发布','常态化数据更新']},
+ hy:{main:'治理后有效登记量',v:'152',u:'万条',metrics:[['标准化目标表','8 张'],['标准化字段','31 个'],['双源归集','民政 + 法院']],
+     tags:['核验补录 6 万条','主数据统一标准化','双源交叉核验','形成统一婚姻底数'],
+     value:'民政与法院双源归一，支撑婚姻核查、住房保障',
+     caps:['统一身份证主标识','民政法院双源比对','标准化共享服务','常态化数据更新']},
+ sw:{main:'治理后有效记录量',v:'108',u:'万条',metrics:[['标准化目标表','6 张'],['三源核验','一致率 97.2%'],['跨源核验部门','3 个']],
+     tags:['核验补全 18 万条','三源交叉核验','生存状态核验','形成统一死亡底数'],
+     value:'卫健公安民政三源归一，支撑社保待遇停发核验',
+     caps:['统一身份证主标识','三源交叉比对','标准化共享服务','常态化数据更新']}
+};
+/* 数据接入页左栏「接入汇总」价值小结（每库一条，绿勾） */
+const ACC_SUMMARY={
+ rk:'多部门常态化报送，覆盖公安、卫健、人社等核心源头，保障人口底数持续新鲜',
+ fr:'多部门常态化报送，覆盖市场监管、编办、民政等核心源头，保障法人底数持续新鲜',
+ xy:'多部门常态化报送，覆盖发改、法院、市监等核心源头，保障信用底数持续新鲜',
+ dl:'多部门常态化报送，覆盖自然资源、公安、民政等核心源头，保障空间底图持续更新',
+ hy:'民政登记与法院判决调解双源报送，保障婚姻底数持续新鲜',
+ sw:'卫健、公安、民政三源报送，保障死亡底数持续新鲜'
+};
+/* 场景服务页左栏「服务成效汇总」成效亮点（每库两条，绿勾） */
+const SVC_SUMMARY={
+ rk:['支撑一表共享、生存状态核验、出生一件事联办等改革场景','减少基层重复填报、纸质材料提交，赋能业务免填共享'],
+ fr:['支撑惠企政策精准推送、企业开办一网通办等改革场景','减少企业重复填报，赋能惠企政策免申即享'],
+ xy:['支撑信用核查报告、企业融资信用对接等应用场景','减少人工核查环节，赋能信用结果一查即用'],
+ dl:['支撑国土空间规划、不动产登记核验等应用场景','减少用地核对环节，赋能空间数据一图共享'],
+ hy:['支撑婚姻信息核查、住房保障资格联审等应用场景','减少审核材料提交，赋能婚姻信息一证核验'],
+ sw:['支撑社保待遇停发校验、户籍注销联动等应用场景','拦截重复发放，赋能死亡信息一源核验']
+};
 function renderTblOutcome(){
-  const l=LIBS.find(x=>x.key===curLib)||LIBS[0], d=GOV_DETAIL[l.key];
+  const l=LIBS.find(x=>x.key===curLib)||LIBS[0], d=GOV_DETAIL[l.key], s=GOV_SUMMARY[l.key];
   $('#govLibTag').textContent=l.name;
+  $('#govSumTag').textContent=l.name;
   /*修改：治理链路区分配置态与运行态，避免客户误以为配置完即治理落地生效*/
   /* 修改：地理空间库治理链路追加图层口径提示，不复用记录数描述 */
   $('#govChain').innerHTML=d.stages.map((x,i)=>`<div class="gstep" data-gov-stage="${i}"><div class="gn">${i+1}</div><div><div class="gt">${x[0]}</div><div class="gd">${x[2]}</div></div><div class="gv">${x[1]} ›</div></div>`).join('')
     ;
-  $('#govActTag').textContent=l.name;
-  $('#govActions').innerHTML=d.actions.map((x,i)=>`<div class="gact" data-gov-action="${i}"><div class="at">${x[0]}</div><div class="av">${x[1]} ›</div><div class="ad">${x[2]}</div></div>`).join('');
+  /* 左栏：本库治理成效汇总（5 段式：主指标30% / 辅助指标20% / 成果标签20% / 价值小结15% / 能力节点15%） */
+  $('#govSum').innerHTML=`
+    <div class="gsmain"><div class="gsl">${s.main}</div><div class="gsv">${s.v}<small>${s.u}</small></div></div>
+    <div class="gsmet">${s.metrics.map(m=>`<div class="gm"><b>${m[1]}</b><span>${m[0]}</span></div>`).join('')}</div>
+    <div class="gstags">${s.tags.map(t=>`<span class="gtg">${t}</span>`).join('')}</div>
+    <div class="gsval">${s.value}</div>
+    <div class="gsnodes">${s.caps.slice(0,3).map(c=>`<div class="gn">${c}</div>`).join('')}</div>`;
+  /* 右栏下半：治理能力亮点（标签形式） */
+  const capIcons=['fa-fingerprint','fa-code-branch','fa-plug','fa-rotate'];
+  $('#govCaps').innerHTML=s.caps.map((c,i)=>`<div class="gcap"><i class="fa-solid ${capIcons[i]}"></i><span>${c}</span></div>`).join('');
   $$('#govChain [data-gov-stage]').forEach(el=>el.onclick=()=>openGovDetail(l.key,'stage',+el.dataset.govStage));
-  $$('#govActions [data-gov-action]').forEach(el=>el.onclick=()=>openGovDetail(l.key,'action',+el.dataset.govAction));
 }
 function openGovDetail(key,kind,i){
   const l=LIBS.find(x=>x.key===key), d=GOV_DETAIL[key], acc=ACC_LIST.filter(a=>a.lib===key);
@@ -1143,85 +1267,54 @@ $('#bandAlarm')&&($('#bandAlarm').onclick=gotoPendingAcc);
 /* 顶部常驻页签：点击切换页面（系统名称在左、四菜单居中，不再需要三连击唤出） */
 $$('#topMenu button').forEach(b=>b.onclick=()=>{ setMode('manual'); setPage(b.dataset.p); });
 
-/* ================= 指标卡列（随所选库联动：2 个 KPI + 本阶段特色分析） ================= */
-/* 修改：左栏分析卡按页签（阶段）差异化——数据接入/治理入库/场景服务各做本阶段的特色分析 */
-/* 修改：分析项改竖排结构（标签在上、数值在下），数值可换行、字号加大，填满卡片消除空白 */
-function stagePanel(page,l){
+/* ================= 左栏汇总卡（随所选库联动） ================= */
+function renderKcols(){
+  const l=LIBS.find(x=>x.key===curLib)||LIBS[0];
+  if(curPage==='acc')renderAccSum(l);
+  else if(curPage==='svc')renderSvcSum(l);
+  /* 治理入库页左栏由 renderTblOutcome 渲染 */
+}
+/* 数据接入页左栏：接入汇总（4 大数 + 标签化接入结构 + 价值小结 + 主标识备注） */
+function renderAccSum(l){
   const acc=ACC_LIST.filter(a=>a.lib===l.key);
+  const okN=acc.filter(a=>a.ok).length;
   const wy={}; acc.forEach(a=>{const w=(a.way.indexOf('库表')>=0&&a.way.indexOf('接口')>=0)?'库表/接口':a.way; wy[w]=(wy[w]||0)+1;});
   const frq={}; acc.forEach(a=>{frq[a.f]=(frq[a.f]||0)+1;});
-  const okN=acc.filter(a=>a.ok).length;
-  const item=(k,v)=>`<div class="kitem2"><span>${k}</span><b>${v}</b></div>`;
-  let title='', items='';
-  if(page==='acc'){
-    /* 数据接入阶段：展示接入构成与进度 */
-    title=`${l.name} · 接入构成与进度`;
-    items=item('提供方式',Object.keys(wy).map(w=>w+' '+wy[w]).join(' · '))
-      +item('更新频率',Object.keys(frq).map(f=>f+' '+frq[f]).join(' · '))
-      +item('接入进度',`已更新 ${okN} · 待更新 ${acc.length-okN}`)
-      +item('数源部门',`${l.depts} 个`);
-  }else if(page==='tbl'){
-    /* 治理入库阶段：展示治理动作与成效 */
-    const g=GOV_VOL[l.key], spatial=l.key==='dl';
-    const acts=GOV_DETAIL[l.key].actions.map(a=>a[0]).join(' · ');
-    title=`${l.name} · 治理动作与成效`;
-    items=item('治理动作',acts)
-      +item('数据量变化',spatial?'20 个 → 20 个（图层）':`${g[0].toLocaleString('en-US')} 万条 → ${g[1].toLocaleString('en-US')} 万条`)
-      +item('治理后目标表',`${l.tb} 张`)
-      +item('治理链路','接入 → 加工 → 入库 → 服务');
-  }else if(page==='svc'){
-    /* 场景服务阶段：展示服务方式与调用成效 */
-    const e=LIB_EXT[l.key];
-    const scenes=SCENE_LIST.filter(x=>x.lib===l.key);
-    const ws={}; scenes.forEach(x=>{ws[x.w]=(ws[x.w]||0)+1;});
-    title=`${l.name} · 服务应用与成效`;
-    items=item('服务方式',Object.keys(ws).map(w=>w+' '+ws[w]).join(' · '))
-      +item('调用部门',`${e.dept} 个`)
-      +item('累计调用',`${e.calls} 万次`)
-      +item('支撑场景',`${l.sc} 个`);
-  }else{
-    title=`${l.name} · 分析`; items='';
-  }
-  return `<div class="kft">${title}</div><div class="kfbody">${items}</div>`;
+  const frqOrder=['实时','每日','每月','每季','每年'];
+  $('#accSumTag').textContent=l.name;
+  $('#accSum').innerHTML=`
+    <div class="sumgrid">
+      <div class="sg"><b>${l.cats}<small>条</small></b><span>接入目录</span></div>
+      <div class="sg"><b>${l.fd}<small>个</small></b><span>接入字段</span></div>
+      <div class="sg"><b>${l.depts}<small>个</small></b><span>数据源部门</span></div>
+      <div class="sg"><b>${okN===acc.length?100:Math.round(okN/acc.length*100)}<small>%</small></b><span>接入进度 · 全部按期更新</span></div>
+    </div>
+    <div class="sumblk"><div class="sbt">提供方式</div>
+      <div class="sumtags">${Object.keys(wy).map(w=>`<span class="stg">${w} ${wy[w]}</span>`).join('')}</div></div>
+    <div class="sumblk"><div class="sbt">更新频次</div>
+      <div class="sumtags">${frqOrder.filter(f=>frq[f]).map(t=>`<span class="stg">${t}</span>`).join('')}</div></div>
+    <div class="sumval"><div class="svline"><i class="fa-solid fa-circle-check"></i><span>${ACC_SUMMARY[l.key]}</span></div></div>
+    <div class="sumfoot">主标识：<b>${l.idt}</b></div>`;
 }
-function renderKcols(){
-  const l=LIBS.find(x=>x.key===curLib)||LIBS[0], e=LIB_EXT[l.key];
-  const accList=ACC_LIST.filter(a=>a.lib===l.key);
-  const okN=accList.filter(a=>a.ok).length, badN=accList.length-okN;
-  /* 修改：左栏分析卡按页签（阶段）差异化，竖排指标项填满卡片 */
-  const foot=`<div class="kcf">${stagePanel(curPage,l)}</div>`;
-  if(curPage==='acc'){
-    /* 修改：数据接入页左栏第二个 KPI 按库差异化——地理空间库看图层而非字段数 */
-    const isSpatial=l.key==='dl';
-    $('#accKpis').innerHTML=
-     `<div class="kstack">
-       <div class="kc" data-tip="接入目录数|${l.name}已接入目录条数|${l.cats} 条|统计截至 2026-11-30">
-         <div class="kl">接入目录</div><div class="ks">更新 ${okN} · 待更新 ${badN}</div><div class="kv">${l.cats}<small>条</small></div></div>
-       ${isSpatial
-        ?`<div class="kc" data-tip="入库图层|${l.name}已归集的图层数量|20 个|统计截至 2026-11-30">
-         <div class="kl">入库图层</div><div class="ks">空间要素编码</div><div class="kv">20<small>个</small></div></div>`
-        :`<div class="kc" data-tip="字段数|${l.name}接入目录字段合计|${l.fd} 个|统计截至 2026-11-30">
-         <div class="kl">接入字段</div><div class="ks">主标识：${l.idt}</div><div class="kv">${l.fd}<small>个</small></div></div>`}
-     </div>`+foot;
-  }else if(curPage==='tbl'){
-    const g=GOV_VOL[l.key], gd=g[1]-g[0], spatial=l.key==='dl';
-    $('#tblKpis').innerHTML=
-     `<div class="kstack">
-       <div class="kc" data-tip="治理后目标表|${l.name}治理后目标表数|${l.tb} 张|统计截至 2026-11-30">
-         <div class="kl">治理后目标表</div><div class="ks">目标表字段 ${l.fd} 个</div><div class="kv">${l.tb}<small>张</small></div></div>
-       <!-- 修改：地理空间库 KPI 标签改「治理后图层数量」区分计量模式；数值旁加「*示例」 -->
-       <div class="kc" data-tip="治理后${spatial?'图层':'数据量'}|${l.name}治理后${spatial?'图层':'入库数据量'}|${spatial?'20 个':g[1].toLocaleString('en-US')+' 万条'}|统计截至 2026-11-30">
-         <div class="kl">治理后${spatial?'图层数量':'数据量'}</div><div class="ks">${spatial?'20 个图层 · 坐标校正与要素融合':`接入 ${g[0].toLocaleString('en-US')} 万条 · ${gd===0?'治理前后保持稳定':(gd>0?'核验补全 +':'去重合并 −')+Math.abs(gd)+' 万条'}`}</div><div class="kv">${spatial?'20':g[1].toLocaleString('en-US')}<small>${spatial?'个':'万条'}</small></div></div>
-     </div>`+foot;
-  }else if(curPage==='svc'){
-    $('#svcKpis').innerHTML=
-     `<div class="kstack">
-       <div class="kc" data-tip="共享服务接口|${l.name}对外共享接口数|${e.api} 个|统计截至 2026-11-30">
-         <div class="kl">共享服务接口</div><div class="ks">调用部门 ${e.dept} 个</div><div class="kv">${e.api}<small>个</small></div></div>
-       <div class="kc" data-tip="累计调用|${l.name}各场景累计调用次数|${e.calls} 万次|统计截至 2026-11-30">
-         <div class="kl">累计调用次数</div><div class="ks">支撑 ${l.sc} 个应用场景</div><div class="kv">${e.calls}<small>万次</small></div></div>
-     </div>`+foot;
-  }
+/* 场景服务页左栏：服务成效汇总（4 大数 + 服务方式标签组 + 成效亮点） */
+function renderSvcSum(l){
+  const e=LIB_EXT[l.key];
+  const ws=(E_WAY&&E_WAY[l.key])?Object.assign({},E_WAY[l.key]):(()=>{const m={};SCENE_LIST.filter(x=>x.lib===l.key).forEach(x=>{m[x.w]=(m[x.w]||0)+1;});return m;})();
+  const wayOrder=['批量获取','查询核验','接口调用','订阅推送'];
+  const wayTags=wayOrder.filter(w=>ws[w]).map(w=>`${w} ${ws[w]}`);
+  const scenes=SCENE_LIST.filter(x=>x.lib===l.key).map(x=>x.n).slice(0,3);
+  $('#svcSumTag').textContent=l.name;
+  $('#svcSum').innerHTML=`
+    <div class="sumgrid">
+      <div class="sg"><b>${e.api}<small>个</small></b><span>共享服务接口</span></div>
+      <div class="sg"><b>${e.dept}<small>个</small></b><span>调用部门</span></div>
+      <div class="sg"><b>${e.calls}<small>万次</small></b><span>累计调用</span></div>
+      <div class="sg"><b>${l.sc}<small>个</small></b><span>支撑业务场景</span></div>
+    </div>
+    <div class="sumblk"><div class="sbt">服务方式</div>
+      <div class="sumtags">${wayTags.map(t=>`<span class="stg">${t}</span>`).join('')}</div></div>
+    <div class="sumval">${SVC_SUMMARY[l.key].map(s=>`<div class="svline"><i class="fa-solid fa-circle-check"></i><span>${s}</span></div>`).join('')}</div>
+    <div class="sumnodes">${scenes.map(c=>`<div class="gn">${c}</div>`).join('')}</div>`;
 }
 
 /* ================= 清单表（按所选库过滤 · 接入目录点击打开右侧抽屉） ================= */
@@ -1473,6 +1566,208 @@ $('#btn-full').onclick=()=>{
   if(!document.fullscreenElement){ el.requestFullscreen?el.requestFullscreen():toast('当前环境不支持全屏，请用浏览器 F11'); }
   else document.exitFullscreen&&document.exitFullscreen();
 };
+
+/* ================= v3.0 指标直报导入（三连击标题唤起 · 导入仅内存态，刷新还原演示快照） ================= */
+/* 模板：导入模板-指标直报版.xlsx——三工作表、每库一行直报指标值；
+   结构性清单（目录 / 数源部门 / 提供方式 / 更新频率 / 字段）仍取《责任清单》原文统计，不在填报范围 */
+let E_FM=null,E_FT=null,E_WAY=null,IND_E=null,_indStaged=null;
+const IND_SHEETS=[
+ {name:'数据接入',cols:{'所属库':'lib','接入数据量(万条)':'accVol','主指标名称':'mainLabel','主指标数值':'mainV','主指标单位':'mainU','主指标说明':'mainSub','中间指标一':'fm1','中间指标二':'fm2','中间指标三':'fm3','特色指标一':'ft1','特色指标二':'ft2','特色指标三':'ft3','特色指标四':'ft4'},nums:['accVol']},
+ {name:'治理入库',cols:{'所属库':'lib','治理后数据量(万条)':'govV','治理后目标表数(张)':'tb'},nums:['govV','tb']},
+ {name:'场景服务',cols:{'所属库':'lib','应用场景数(个)':'sc','场景说明':'scTxt','共享服务接口数(个)':'api','调用部门数(个)':'dept','累计调用次数(万次)':'calls','服务方式·批量获取(个)':'w1','服务方式·查询核验(个)':'w2','服务方式·接口调用(个)':'w3','服务方式·订阅推送(个)':'w4'},nums:['sc','api','dept','calls','w1','w2','w3','w4']}
+];
+function impNormE(h){return String(h||'').replace(/\*/g,'').replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')').trim();}
+const _u16E=(d,o)=>d.getUint16(o,true), _u32E=(d,o)=>d.getUint32(o,true);
+async function impUnzipE(buf){
+  const d=new DataView(buf), dec=new TextDecoder();
+  let eocd=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(_u32E(d,i)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('无法识别 zip 结构（请另存为标准 .xlsx）');
+  const cnt=_u16E(d,eocd+10), files={};
+  let p=_u32E(d,eocd+16);
+  for(let i=0;i<cnt;i++){
+    if(_u32E(d,p)!==0x02014b50)break;
+    const method=_u16E(d,p+10), csize=_u32E(d,p+20), nlen=_u16E(d,p+28), elen=_u16E(d,p+30), clen=_u16E(d,p+32), lho=_u32E(d,p+42);
+    const name=dec.decode(new Uint8Array(buf,p+46,nlen));
+    const start=lho+30+_u16E(d,lho+26)+_u16E(d,lho+28);
+    let data=new Uint8Array(buf,start,csize);
+    if(method===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    files[name]=data;
+    p+=46+nlen+elen+clen;
+  }
+  return files;
+}
+function impXmlE(t){return new DOMParser().parseFromString(t,'application/xml');}
+function impSheetRowsE(files,path){
+  if(!files[path])return null;
+  const doc=impXmlE(new TextDecoder().decode(files[path]));
+  return [...doc.getElementsByTagName('row')].map(row=>{
+    const cells={};
+    [...row.getElementsByTagName('c')].forEach(c=>{
+      const ref=c.getAttribute('r')||'', col=(ref.match(/^[A-Z]+/)||[''])[0];
+      let idx=0;for(const ch of col)idx=idx*26+(ch.charCodeAt(0)-64);
+      idx--;
+      const t=c.getAttribute('t');let v=null;
+      if(t==='inlineStr'){v=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');}
+      else if(t==='s'){const ve=c.getElementsByTagName('v')[0];const i=ve?parseInt(ve.textContent,10):-1;v={s:i};}
+      else{const ve=c.getElementsByTagName('v')[0];v=ve?ve.textContent:'';}
+      cells[idx]=v;
+    });
+    const max=Math.max(-1,...Object.keys(cells).map(Number));
+    return Array.from({length:max+1},(_,i)=>cells[i]||'');
+  });
+}
+async function impParseXlsxE(buf){
+  const files=await impUnzipE(buf);
+  const wb=impXmlE(new TextDecoder().decode(files['xl/workbook.xml']));
+  const rels=impXmlE(new TextDecoder().decode(files['xl/_rels/workbook.xml.rels']));
+  const relMap={};
+  [...rels.getElementsByTagName('Relationship')].forEach(r=>relMap[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const sheets=[...wb.getElementsByTagName('sheet')].map(s=>{
+    const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    let tgt=relMap[rid]||'';
+    if(tgt.startsWith('/'))tgt=tgt.slice(1);else if(!tgt.startsWith('xl/'))tgt='xl/'+tgt;
+    return {name:s.getAttribute('name'),path:tgt};
+  });
+  let shared=[];
+  if(files['xl/sharedStrings.xml']){
+    shared=[...impXmlE(new TextDecoder().decode(files['xl/sharedStrings.xml'])).getElementsByTagName('si')]
+      .map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+  }
+  const load=p=>{
+    let path=p;
+    if(typeof p!=='string'||!files[p]){
+      const s=sheets.find(x=>x.name===p)||sheets[0];
+      path=s?s.path:p;
+    }
+    const rows=impSheetRowsE(files,path)||[];
+    return rows.map(r=>r.map(v=>v&&typeof v==='object'?((v.s>=0&&v.s<shared.length)?shared[v.s]:''):v));
+  };
+  return {sheetRows:load, sheets:sheets.map(s=>s.name)};
+}
+function indPair(v){
+  if(v==null||v==='')return null;
+  const s=String(v), i=s.search(/[:：]/);
+  if(i<=0)return null;
+  const n=s.slice(0,i).trim(), val=s.slice(i+1).trim();
+  return (n&&val)?[n,val]:null;
+}
+function indMapSheet(rows,def){
+  if(!rows||rows.length<4)return {err:'「'+def.name+'」缺少表头或六库数据行（第 3 行表头、第 4~9 行六库数据）'};
+  const idx={};rows[2].forEach((h,i)=>{const k=impNormE(h);if(k&&idx[k]==null)idx[k]=i;});
+  const cols=Object.keys(def.cols);
+  const miss=cols.filter(cn=>idx[impNormE(cn)]==null);
+  if(miss.length)return {err:'「'+def.name+'」表头缺少「'+miss.join('」「')+'」列——请使用最新的指标直报版模板'};
+  const get=(r,cn)=>{const i=idx[impNormE(cn)];return i==null?'':String(r[i]==null?'':r[i]).trim();};
+  const num=v=>Number(String(v==null?'':v).replace(/[,\s]/g,''));
+  const out={},errs=[];
+  rows.slice(3).forEach((r,i)=>{
+    if(!r.some(x=>String(x||'').trim()))return;
+    if(r.some(x=>String(x||'').includes('示例')))return;
+    const lib=get(r,'所属库');
+    if(!lib)return;
+    const L=LIBS.find(x=>x.name===lib);
+    if(!L){errs.push('第 '+(i+4)+' 行：所属库应为 '+LIBS.map(x=>x.name).join('/'));return;}
+    const rec={},es=[];
+    cols.forEach(cn=>{if(def.cols[cn]!=='lib')rec[def.cols[cn]]=get(r,cn);});
+    def.nums.forEach(f=>{if(rec[f]!==''&&rec[f]!=null&&(isNaN(num(rec[f]))||num(rec[f])<0))es.push(cols.find(c=>def.cols[c]===f)+'应为非负数字');});
+    if(es.length){errs.push('第 '+(i+4)+' 行（'+lib+'）：'+es.join('；'));return;}
+    Object.keys(rec).forEach(f=>{if(def.nums.includes(f))rec[f]=num(rec[f]===''?0:rec[f]);});
+    out[L.key]=rec;
+  });
+  return {recs:out,errs};
+}
+function ensureE(){
+  if(E_FM)return;
+  E_FM={};E_FT={};E_WAY={};
+  LIBS.forEach(l=>{
+    E_FM[l.key]=libFourMetrics(l.key).map(x=>[x[0],x[1]]);
+    E_FT[l.key]=libFeatRows(l).map(x=>[x[0],x[1]]);
+  });
+}
+const indFmt=v=>Number(v).toLocaleString('en-US');
+function applyIndE(){
+  if(!IND_E)return;
+  LIBS.forEach(l=>{
+    const d=IND_E[l.key];if(!d)return;
+    const a=d.acc,g=d.gov,s=d.svc;
+    if(a){
+      if(a.accVol!=null){l.accVol=a.accVol;GOV_VOL[l.key][0]=a.accVol;}
+      if(a.mainLabel)l.main.label=a.mainLabel;
+      if(a.mainV)l.main.v=a.mainV;
+      if(a.mainU)l.main.u=a.mainU;
+      if(a.mainSub)l.main.sub=a.mainSub;
+      for(let i=0;i<3;i++){const p=indPair(a['fm'+(i+1)]);if(p)E_FM[l.key][i]=p;}
+      for(let i=0;i<4;i++){const p=indPair(a['ft'+(i+1)]);if(p)E_FT[l.key][i]=p;}
+    }
+    if(g){
+      if(g.govV!=null)GOV_VOL[l.key][1]=g.govV;
+      if(g.tb!=null)l.tb=g.tb;
+    }
+    if(s){
+      if(s.sc!=null)l.sc=s.sc;
+      if(s.scTxt)l.scTxt=s.scTxt;
+      const e=LIB_EXT[l.key];
+      if(s.api!=null)e.api=s.api;
+      if(s.dept!=null)e.dept=s.dept;
+      if(s.calls!=null)e.calls=indFmt(s.calls);
+      E_WAY[l.key]={'批量获取':s.w1||0,'查询核验':s.w2||0,'接口调用':s.w3||0,'订阅推送':s.w4||0};
+    }
+  });
+  TOP.fields=LIBS.reduce((t,l)=>t+l.fd,0);
+  TOP.tables=LIBS.reduce((t,l)=>t+l.tb,0);
+  TOP.api=LIBS.reduce((t,l)=>t+LIB_EXT[l.key].api,0);
+  TOP.deptCnt=LIBS.reduce((t,l)=>t+LIB_EXT[l.key].dept,0);
+  TOP.scenes=LIBS.reduce((t,l)=>t+l.sc,0);
+  TOP.calls=indFmt(LIBS.reduce((t,l)=>t+(parseFloat(String(LIB_EXT[l.key].calls).replace(/,/g,''))||0),0));
+}
+function openIndModal(){
+  openModal('指标直报 · Excel 导入',`
+   <div style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:10px">指标直报版模板 v3.0（三工作表 · <b>每库一行直报指标值</b>）：「数据接入」13 列（接入数据量 / 主指标 4 项 / 中间指标 3 项 / 特色指标 4 项）、「治理入库」3 列（治理后数据量 / 治理后目标表数）、「场景服务」10 列（场景数 / 场景说明 / 接口数 / 调用部门数 / 累计调用 / 服务方式构成 4 列）。结构性清单（目录 / 数源部门 / 提供方式 / 频率 / 字段）仍取《责任清单》原文统计，不在填报范围；全局顶带指标由六库直报值求和派生。导入仅内存态，刷新还原演示快照。</div>
+   <div style="margin-bottom:10px"><a href="templates/导入模板-指标直报版.xlsx" download style="color:#1E6FE8;font-size:13px">没有模板？先下载指标直报版模板 ↓</a></div>
+   <label style="display:block;margin-bottom:10px;cursor:pointer"><input type="file" id="indFile" accept=".xlsx" style="display:none"><span id="indFileName" style="display:inline-block;padding:8px 14px;border:1px dashed #9EC3F5;border-radius:8px;font-size:13px;color:#1E4E8C">点击选择 .xlsx 文件（每库一行直报指标值）</span></label>
+   <div id="indStatus" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;max-height:150px;overflow:auto"></div>
+   <div style="text-align:right"><button id="indGo" disabled style="cursor:pointer;padding:7px 18px;border-radius:8px;border:1px solid #1677FF;background:#1677FF;color:#fff;font-size:13px">确认导入</button> <button onclick="closeModal()" style="cursor:pointer;padding:7px 18px;border-radius:8px;border:1px solid #C9D6E8;background:#fff;color:#425065;font-size:13px">取消</button></div>`);
+  $('#indFile').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    $('#indFileName').textContent=f.name;
+    $('#indStatus').textContent='解析中…';
+    try{
+      const parsed=await impParseXlsxE(await f.arrayBuffer());
+      const ind={},rep=[];let total=0;
+      const KEY={'数据接入':'acc','治理入库':'gov','场景服务':'svc'};
+      IND_SHEETS.forEach(def=>{
+        const rows=parsed.sheets.includes(def.name)?parsed.sheetRows(def.name):null;
+        if(!rows){rep.push('「'+def.name+'」工作表未找到，跳过');return;}
+        const res=indMapSheet(rows,def);
+        if(res.err){rep.push('<span style="color:#C0392B">'+res.err+'</span>');return;}
+        Object.keys(res.recs).forEach(k=>{ind[k]=ind[k]||{};ind[k][KEY[def.name]]=res.recs[k];});
+        total+=Object.keys(res.recs).length;
+        if(res.errs.length)rep.push('<span style="color:#C0392B">'+def.name+'：'+res.errs.join('；')+'</span>');
+      });
+      _indStaged=total?ind:null;
+      $('#indStatus').innerHTML=(total?('解析完成：'+total+' 个库行待导入'):'未解析到有效数据行')+(rep.length?'<br>'+rep.join('<br>'):'');
+      $('#indGo').disabled=!total;
+    }catch(err){$('#indStatus').textContent='解析失败：'+(err.message||String(err));$('#indGo').disabled=true;}
+  };
+  $('#indGo').onclick=()=>{
+    if(!_indStaged)return;
+    IND_E=_indStaged;ensureE();applyIndE();
+    closeModal();renderLibBoard();setPage(curPage);
+    toast('导入完成：指标直报值已生效（刷新还原演示快照）');
+  };
+}
+let _hdClicks=0,_hdTimer=null;
+(()=>{
+  const h=document.getElementsByTagName('h1')[0];
+  if(!h)return;
+  h.style.cursor='default';
+  h.onclick=()=>{
+    _hdClicks++;clearTimeout(_hdTimer);
+    _hdTimer=setTimeout(()=>{_hdClicks=0;},600);
+    if(_hdClicks>=3){_hdClicks=0;clearTimeout(_hdTimer);openIndModal();}
+  };
+})();
 
 /* ================= 缩放 / 初始化 ================= */
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $('#stage').style.transform=`scale(${s})`; }
